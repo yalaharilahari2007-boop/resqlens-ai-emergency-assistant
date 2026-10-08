@@ -23,3 +23,28 @@ def create_incident_event(
     db.refresh(event)
 
     return event
+
+
+def get_incident_events(
+    db: Session,
+    incident_id: int,
+) -> list[IncidentEvent]:
+
+    return (
+        db.query(IncidentEvent)
+        .filter(IncidentEvent.incident_id == incident_id)
+        .order_by(IncidentEvent.event_time.asc())
+        .all()
+    )
+
+
+def get_incident_event_by_id(
+    db: Session,
+    event_id: int,
+) -> IncidentEvent | None:
+
+    return (
+        db.query(IncidentEvent)
+        .filter(IncidentEvent.id == event_id)
+        .first()
+    )
