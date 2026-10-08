@@ -1,4 +1,5 @@
 import IncidentTimeline from "./IncidentTimeline";
+
 function IncidentDetails({ incident, onClose }) {
   if (!incident) {
     return null;
@@ -13,6 +14,9 @@ function IncidentDetails({ incident, onClose }) {
           </span>
 
           <h2>{incident.type}</h2>
+          <p className="details-location">
+            {incident.location}
+          </p>
         </div>
 
         <button
@@ -45,19 +49,21 @@ function IncidentDetails({ incident, onClose }) {
         </div>
       </div>
 
-      <div className="details-section">
-        <h3>Location</h3>
-        <p>{incident.location}</p>
-      </div>
+      <div className="details-response">
+        <div className="details-section">
+          <h3>Vulnerability</h3>
+          <p>{incident.vulnerability}</p>
+        </div>
 
-      <div className="details-section">
-        <h3>Vulnerability</h3>
-        <p>{incident.vulnerability}</p>
-      </div>
+        <div className="details-section">
+          <h3>Primary Resource</h3>
+          <p>{incident.resourceNeeded}</p>
+        </div>
 
-      <div className="details-section">
-        <h3>Primary Resource</h3>
-        <p>{incident.resourceNeeded}</p>
+        <div className="details-section">
+          <h3>Current Status</h3>
+          <p>{incident.status}</p>
+        </div>
       </div>
 
       <div className="details-section">
@@ -70,17 +76,16 @@ function IncidentDetails({ incident, onClose }) {
         <p>{incident.mergeReason}</p>
       </div>
 
-      <div className="details-section">
-        <h3>Current Status</h3>
-        <p>{incident.status}</p>
-      </div>
-{incident.timeline && (
-  <div className="details-section">
-    <h3>Incident Timeline</h3>
+      {incident.timeline && (
+        <div className="details-section">
+          <h3>Incident Timeline</h3>
 
-    <IncidentTimeline events={incident.timeline} />
-  </div>
-)}
+          <IncidentTimeline
+            events={incident.timeline}
+          />
+        </div>
+      )}
+
       <div className="details-section">
         <h3>Last Updated</h3>
         <p>{incident.updated}</p>
