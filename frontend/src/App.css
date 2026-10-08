@@ -300,3 +300,63 @@ body {
 .legend-dot.low {
   background: #20a464;
 }
+.hourly-pulse {
+  margin: 20px 32px 0;
+  background: #ffffff;
+  border: 1px solid #dfe4e8;
+  border-radius: 10px;
+  padding: 18px 20px;
+}
+
+.pulse-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.pulse-header h2 {
+  margin: 0;
+  font-size: 17px;
+}
+
+.pulse-header p {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: #68737d;
+}
+
+.pulse-time {
+  font-size: 11px;
+  color: #68737d;
+}
+
+.pulse-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.pulse-metric {
+  background: #f5f7f8;
+  border-radius: 7px;
+  padding: 12px;
+}
+
+.pulse-metric strong {
+  display: block;
+  font-size: 20px;
+}
+
+.pulse-metric span {
+  display: block;
+  margin-top: 4px;
+  font-size: 11px;
+  color: #68737d;
+}
+
+@media (max-width: 900px) {
+  .pulse-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
