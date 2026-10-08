@@ -34,6 +34,30 @@ const incidents = [
   },
 ];
 
+function getUrgencyStyle(urgency) {
+  if (urgency === "HIGH") {
+    return {
+      color: "#b3261e",
+      fillColor: "#b3261e",
+      radius: 14,
+    };
+  }
+
+  if (urgency === "MEDIUM") {
+    return {
+      color: "#d98b00",
+      fillColor: "#d98b00",
+      radius: 11,
+    };
+  }
+
+  return {
+    color: "#20a464",
+    fillColor: "#20a464",
+    radius: 8,
+  };
+}
+
 function IncidentMap() {
   return (
     <div className="map">
@@ -52,30 +76,38 @@ function IncidentMap() {
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
         />
 
-        {incidents.map((incident) => (
-          <CircleMarker
-            key={incident.id}
-            center={[
-              incident.latitude,
-              incident.longitude,
-            ]}
-            radius={10}
-            pathOptions={{
-              fillOpacity: 0.9,
-              weight: 2,
-            }}
-          >
-            <Popup>
-              <strong>{incident.type}</strong>
-              <br />
-              Incident: {incident.id}
-              <br />
-              People affected: {incident.peopleAffected}
-              <br />
-              Urgency: {incident.urgency}
-            </Popup>
-          </CircleMarker>
-        ))}
+        {incidents.map((incident) => {
+          const urgencyStyle = getUrgencyStyle(
+            incident.urgency
+          );
+
+          return (
+            <CircleMarker
+              key={incident.id}
+              center={[
+                incident.latitude,
+                incident.longitude,
+              ]}
+              radius={urgencyStyle.radius}
+              pathOptions={{
+                color: urgencyStyle.color,
+                fillColor: urgencyStyle.fillColor,
+                fillOpacity: 0.85,
+                weight: 2,
+              }}
+            >
+              <Popup>
+                <strong>{incident.type}</strong>
+                <br />
+                Incident: {incident.id}
+                <br />
+                People affected: {incident.peopleAffected}
+                <br />
+                Urgency: {incident.urgency}
+              </Popup>
+            </CircleMarker>
+          );
+        })}
       </MapContainer>
     </div>
   );
