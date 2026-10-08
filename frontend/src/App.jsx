@@ -41,6 +41,7 @@ function App() {
   const [searchTerm, setSearchTerm] = useState("");
   const [urgencyFilter, setUrgencyFilter] = useState("ALL");
   const [statusFilter, setStatusFilter] = useState("ALL");
+  const [typeFilter, setTypeFilter] = useState("ALL");
 
   const filteredIncidents = incidents.filter((incident) => {
     const search = searchTerm.toLowerCase();
@@ -60,10 +61,15 @@ function App() {
       statusFilter === "ALL" ||
       incident.status === statusFilter;
 
+    const matchesType =
+      typeFilter === "ALL" ||
+      incident.type === typeFilter;
+
     return (
       matchesSearch &&
       matchesUrgency &&
-      matchesStatus
+      matchesStatus &&
+      matchesType
     );
   });
 
@@ -97,6 +103,8 @@ function App() {
         onUrgencyChange={setUrgencyFilter}
         statusFilter={statusFilter}
         onStatusChange={setStatusFilter}
+        typeFilter={typeFilter}
+        onTypeChange={setTypeFilter}
       />
     </div>
   );

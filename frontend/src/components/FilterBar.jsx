@@ -7,6 +7,8 @@ function FilterBar({
   onUrgencyChange,
   statusFilter,
   onStatusChange,
+  typeFilter,
+  onTypeChange,
 }) {
   return (
     <div className="filters">
@@ -41,7 +43,17 @@ function FilterBar({
         </option>
       </select>
 
-      <button>Type ▾</button>
+      <select
+        value={typeFilter}
+        onChange={(event) => onTypeChange(event.target.value)}
+      >
+        <option value="ALL">Type: All</option>
+        <option value="Flood">Type: Flood</option>
+        <option value="Fire">Type: Fire</option>
+        <option value="Medical Emergency">
+          Type: Medical Emergency
+        </option>
+      </select>
     </div>
   );
 }
