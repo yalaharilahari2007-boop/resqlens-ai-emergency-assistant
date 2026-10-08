@@ -32,10 +32,17 @@ def create_event(
     Create and store a new incident event.
     """
 
-    return create_incident_event(
-        db=db,
-        event_data=event_data,
-    )
+    try:
+        return create_incident_event(
+            db=db,
+            event_data=event_data,
+        )
+
+    except ValueError as error:
+        raise HTTPException(
+            status_code=404,
+            detail=str(error),
+        )
 
 
 @router.get(

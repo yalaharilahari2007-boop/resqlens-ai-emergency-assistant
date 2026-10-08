@@ -1,5 +1,6 @@
 from sqlalchemy.orm import Session
 
+from backend.models.incident import Incident
 from backend.models.incident_event import IncidentEvent
 from backend.schemas.incident_event import IncidentEventCreate
 
@@ -10,7 +11,18 @@ def create_incident_event(
 ) -> IncidentEvent:
     """
     Create and store a new incident event.
+
+    The incident must exist before an event can be created.
     """
+
+    incident = (
+        db.query(Incident)
+        .filter(Incident.id == event_data.incident_id)
+        .first()
+    )
+
+    if incident is None:
+        raise ValueError("Incident not found")
 
     event = IncidentEvent(
         incident_id=event_data.incident_id,
