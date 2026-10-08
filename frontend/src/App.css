@@ -549,3 +549,75 @@ body {
     min-width: 100%;
   }
 }
+@media (max-width: 900px) {
+  .dashboard {
+    grid-template-columns: 1fr;
+    margin: 20px;
+  }
+
+  .map-section,
+  .incident-section {
+    min-width: 0;
+  }
+
+  .incident-list {
+    max-height: 420px;
+  }
+
+  .incident-details {
+    margin: 16px 20px 20px;
+  }
+
+  .details-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .pulse-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .details-response {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .header {
+    padding: 16px 20px;
+  }
+
+  .header h1 {
+    font-size: 20px;
+  }
+
+  .header p {
+    font-size: 9px;
+  }
+
+  .live {
+    font-size: 10px;
+  }
+
+  .hourly-pulse,
+  .risk-indicator {
+    margin-left: 20px;
+    margin-right: 20px;
+  }
+
+  .pulse-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .details-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .incident-details {
+    padding: 18px;
+  }
+
+  .map-section,
+  .incident-section {
+    padding: 0;
+  }
+}
