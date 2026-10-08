@@ -1,3 +1,4 @@
+import IncidentTimeline from "./IncidentTimeline";
 function IncidentDetails({ incident, onClose }) {
   if (!incident) {
     return null;
@@ -73,7 +74,13 @@ function IncidentDetails({ incident, onClose }) {
         <h3>Current Status</h3>
         <p>{incident.status}</p>
       </div>
+{incident.timeline && (
+  <div className="details-section">
+    <h3>Incident Timeline</h3>
 
+    <IncidentTimeline events={incident.timeline} />
+  </div>
+)}
       <div className="details-section">
         <h3>Last Updated</h3>
         <p>{incident.updated}</p>

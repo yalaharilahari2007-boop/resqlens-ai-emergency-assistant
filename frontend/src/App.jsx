@@ -24,6 +24,33 @@ const incidents = [
       "Multiple emergency reports from nearby locations",
     mergeReason:
       "Signals were geographically close and described the same flooding event.",
+      timeline: [
+  {
+    time: "09:12",
+    title: "Incident detected",
+    description: "3 people initially reported affected.",
+  },
+  {
+    time: "09:27",
+    title: "People affected increased",
+    description: "3 → 8 people affected.",
+  },
+  {
+    time: "09:41",
+    title: "Severity increased",
+    description: "MEDIUM → HIGH.",
+  },
+  {
+    time: "10:05",
+    title: "People affected increased",
+    description: "8 → 15 people affected.",
+  },
+  {
+    time: "10:22",
+    title: "Rescue started",
+    description: "Rescue resources were dispatched.",
+  },
+],
     updated: "2 min ago",
   },
   {
