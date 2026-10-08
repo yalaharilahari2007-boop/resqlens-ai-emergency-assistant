@@ -1,7 +1,12 @@
 import re
+
 from ai.incident_dna import IncidentDNA
 from ai.location_extraction import extract_location
 
+
+# ============================================================
+# KEYWORDS
+# ============================================================
 
 MEDICAL_KEYWORDS = [
     "medical",
@@ -14,6 +19,13 @@ MEDICAL_KEYWORDS = [
     "ambulance",
     "medikal",
     "medcl",
+    "medicine",
+    "medication",
+    "heart attack",
+    "stroke",
+    "breathing",
+    "breathless",
+    "unconscious",
     "اینسلن",
     "اینسولین",
     "میڈکل",
@@ -24,35 +36,149 @@ MEDICAL_KEYWORDS = [
     "ہسپتال",
 ]
 
-ELDERLY_KEYWORDS = [
-    "elderly",
-    "elder",
-    "old",
-    "eldli",
-    "eldly",
-    "old person",
-    "ایلدلی",
-    "ایلڈلی",
-    "بوڑھا",
-    "بوڑھی",
-]
-
 FIRE_KEYWORDS = [
     "fire",
     "flame",
+    "flames",
     "smoke",
+    "burning",
+    "burn",
+    "blaze",
 ]
 
 ACCIDENT_KEYWORDS = [
     "accident",
     "crash",
     "collision",
+    "vehicle accident",
+    "car accident",
+    "bike accident",
+    "road accident",
+    "hit by car",
+    "hit by vehicle",
+]
+
+FLOOD_KEYWORDS = [
+    "flood",
+    "flooding",
+    "water level",
+    "rising water",
+    "water entered",
+    "submerged",
+]
+
+EARTHQUAKE_KEYWORDS = [
+    "earthquake",
+    "earth quake",
+    "tremor",
+    "shaking",
+    "ground shaking",
+]
+
+COLLAPSE_KEYWORDS = [
+    "building collapse",
+    "house collapse",
+    "roof collapse",
+    "wall collapse",
+    "collapsed building",
+    "collapse",
+]
+
+EXPLOSION_KEYWORDS = [
+    "explosion",
+    "exploded",
+    "blast",
+    "bomb blast",
+]
+
+MISSING_PERSON_KEYWORDS = [
+    "missing person",
+    "missing child",
+    "missing",
+    "lost child",
+    "cannot find",
+    "can't find",
+]
+
+DROWNING_KEYWORDS = [
+    "drowning",
+    "drowned",
+    "drowning person",
+    "fallen into water",
+    "fell into water",
+]
+
+RESCUE_KEYWORDS = [
+    "rescue",
+    "rescued",
+    "rescue team",
+    "trapped",
+    "trapped inside",
+    "stuck",
+    "cannot escape",
+    "can't escape",
+]
+
+ELDERLY_KEYWORDS = [
+    "elderly",
+    "elder",
+    "old person",
+    "old man",
+    "old woman",
+    "old",
+    "eldli",
+    "eldly",
+    "ایلدلی",
+    "ایلڈلی",
+    "بوڑھا",
+    "بوڑھی",
+]
+
+CHILD_KEYWORDS = [
+    "child",
+    "children",
+    "kid",
+    "baby",
+    "infant",
+    "boy",
+    "girl",
+]
+
+CRITICAL_KEYWORDS = [
+    "unconscious",
+    "not breathing",
+    "cannot breathe",
+    "can't breathe",
+    "severe bleeding",
+    "heavy bleeding",
+    "critical",
+    "drowning",
+    "collapsed",
+    "trapped",
+    "burning",
+    "explosion",
+    "blast",
+]
+
+HIGH_URGENCY_KEYWORDS = [
+    "injured",
+    "injury",
+    "fire",
+    "accident",
+    "ambulance",
+    "rescue",
+    "insulin",
+    "medical",
+    "flood",
+    "earthquake",
+    "collapse",
+    "missing",
 ]
 
 
-def contains_any(text: str, keywords: list[str]) -> bool:
-    text_lower = text.lower()
-    return any(keyword.lower() in text_lower for keyword in keywords)
+# ============================================================
+# NUMBER WORDS
+# ============================================================
 
 NUMBER_WORDS = {
     "one": 1,
@@ -65,8 +191,35 @@ NUMBER_WORDS = {
     "eight": 8,
     "nine": 9,
     "ten": 10,
+    "eleven": 11,
+    "twelve": 12,
+    "thirteen": 13,
+    "fourteen": 14,
+    "fifteen": 15,
+    "sixteen": 16,
+    "seventeen": 17,
+    "eighteen": 18,
+    "nineteen": 19,
+    "twenty": 20,
 }
 
+
+# ============================================================
+# HELPERS
+# ============================================================
+
+def contains_any(text: str, keywords: list[str]) -> bool:
+    text_lower = text.lower()
+
+    return any(
+        keyword.lower() in text_lower
+        for keyword in keywords
+    )
+
+
+# ============================================================
+# PEOPLE AFFECTED
+# ============================================================
 
 def extract_people_affected(text: str) -> int | None:
     """
@@ -82,10 +235,18 @@ def extract_people_affected(text: str) -> int | None:
     text_lower = text.lower()
 
     patterns = [
-        r"\b(\d+)\s+(?:people|persons|person|patients|patient|victims|victim|injured|trapped)\b",
-        r"\b(?:people|persons|patients|victims)\s*[:\-]?\s*(\d+)\b",
-        r"\b(one|two|three|four|five|six|seven|eight|nine|ten)\s+"
-        r"(?:people|persons|person|patients|patient|victims|victim|injured|trapped)\b",
+        r"\b(\d+)\s+"
+        r"(?:people|persons|person|patients|patient|victims|victim|"
+        r"injured|trapped|children|child)\b",
+
+        r"\b(?:people|persons|patients|victims|children)"
+        r"\s*[:\-]?\s*(\d+)\b",
+
+        r"\b(one|two|three|four|five|six|seven|eight|nine|ten|"
+        r"eleven|twelve|thirteen|fourteen|fifteen|sixteen|"
+        r"seventeen|eighteen|nineteen|twenty)\s+"
+        r"(?:people|persons|person|patients|patient|victims|victim|"
+        r"injured|trapped|children|child)\b",
     ]
 
     for pattern in patterns:
@@ -103,6 +264,114 @@ def extract_people_affected(text: str) -> int | None:
             return NUMBER_WORDS[value]
 
     return None
+
+
+# ============================================================
+# INCIDENT TYPE
+# ============================================================
+
+def detect_incident_type(text: str) -> tuple[str, str]:
+    """
+    Determine the main emergency type and primary resource.
+
+    More specific emergency types are checked before
+    broader categories.
+    """
+
+    # Drowning must come before flood.
+    if contains_any(text, DROWNING_KEYWORDS):
+        return "drowning", "water rescue / ambulance"
+
+    if contains_any(text, EXPLOSION_KEYWORDS):
+        return "explosion", "fire and rescue"
+
+    if contains_any(text, COLLAPSE_KEYWORDS):
+        return "building collapse", "search and rescue"
+
+    if contains_any(text, FIRE_KEYWORDS):
+        return "fire", "fire and rescue"
+
+    if contains_any(text, FLOOD_KEYWORDS):
+        return "flood", "flood rescue"
+
+    if contains_any(text, EARTHQUAKE_KEYWORDS):
+        return "earthquake", "disaster response"
+
+    if contains_any(text, ACCIDENT_KEYWORDS):
+        return "accident", "ambulance / rescue"
+
+    if contains_any(text, MISSING_PERSON_KEYWORDS):
+        return "missing person", "search and rescue"
+
+    if contains_any(text, MEDICAL_KEYWORDS):
+        return "medical emergency", "medical assistance / ambulance"
+
+    if contains_any(text, RESCUE_KEYWORDS):
+        return "rescue emergency", "search and rescue"
+
+    return "emergency", "emergency response"
+
+
+# ============================================================
+# VULNERABILITY
+# ============================================================
+
+def detect_vulnerability(text: str) -> str | None:
+    """
+    Identify vulnerability only when there is evidence.
+    """
+
+    if contains_any(text, ELDERLY_KEYWORDS):
+        return "elderly person"
+
+    if contains_any(text, CHILD_KEYWORDS):
+        return "child"
+
+    if contains_any(text, MEDICAL_KEYWORDS):
+        return "medically vulnerable"
+
+    if contains_any(text, DROWNING_KEYWORDS):
+        return "person at risk of drowning"
+
+    if contains_any(text, MISSING_PERSON_KEYWORDS):
+        return "missing person"
+
+    return None
+
+
+# ============================================================
+# URGENCY + SEVERITY
+# ============================================================
+
+def detect_urgency_and_severity(text: str) -> tuple[str, str]:
+    """
+    Determine urgency and severity from explicit evidence.
+
+    critical:
+        Immediate life-threatening situation.
+
+    high:
+        Serious emergency requiring rapid response.
+
+    medium:
+        Emergency requiring response but without
+        explicit critical/high-risk evidence.
+    """
+
+    text_lower = text.lower()
+
+    if contains_any(text_lower, CRITICAL_KEYWORDS):
+        return "critical", "critical"
+
+    if contains_any(text_lower, HIGH_URGENCY_KEYWORDS):
+        return "high", "high"
+
+    return "medium", "medium"
+
+
+# ============================================================
+# INCIDENT EXTRACTION
+# ============================================================
 
 def extract_incident(
     text: str,
@@ -139,54 +408,72 @@ def extract_incident(
             timestamp=timestamp,
         )
 
-    # Prefer trusted structured metadata when available.
+    # --------------------------------------------------------
+    # Location
+    # --------------------------------------------------------
+
     location = location_hint
 
-    # Fall back to transcript-based extraction.
     if not location:
         location = extract_location(text)
 
-    # Determine emergency type.
-    if contains_any(text, MEDICAL_KEYWORDS):
-        incident_type = "medical emergency"
-        primary_resource = "medical assistance / ambulance"
+    # --------------------------------------------------------
+    # Incident type + resource
+    # --------------------------------------------------------
 
-    elif contains_any(text, FIRE_KEYWORDS):
-        incident_type = "fire"
-        primary_resource = "fire and rescue"
+    incident_type, primary_resource = detect_incident_type(text)
 
-    elif contains_any(text, ACCIDENT_KEYWORDS):
-        incident_type = "accident"
-        primary_resource = "ambulance / rescue"
+    # --------------------------------------------------------
+    # Vulnerability
+    # --------------------------------------------------------
 
-    else:
-        incident_type = "emergency"
-        primary_resource = "emergency response"
+    vulnerability = detect_vulnerability(text)
 
-    # Determine vulnerability.
-    vulnerability = None
+    # --------------------------------------------------------
+    # Urgency + severity
+    # --------------------------------------------------------
 
-    if contains_any(text, ELDERLY_KEYWORDS):
-        vulnerability = "elderly person"
+    urgency, severity = detect_urgency_and_severity(text)
 
-    elif contains_any(text, MEDICAL_KEYWORDS):
-        vulnerability = "medically vulnerable"
+    # --------------------------------------------------------
+    # People affected
+    # --------------------------------------------------------
 
-    urgency = "high"
-    severity = "high"
+    people_affected = extract_people_affected(text)
+
+    # --------------------------------------------------------
+    # Confidence
+    # --------------------------------------------------------
+
+    confidence = 0.80
+
+    if location:
+        confidence += 0.05
+
+    if people_affected is not None:
+        confidence += 0.05
+
+    if incident_type != "emergency":
+        confidence += 0.05
+
+    confidence = round(min(confidence, 0.95), 2)
+
+    # --------------------------------------------------------
+    # Incident DNA
+    # --------------------------------------------------------
 
     return IncidentDNA(
         incident_type=incident_type,
         location=location,
         latitude=latitude,
         longitude=longitude,
-        people_affected=extract_people_affected(text),
+        people_affected=people_affected,
         vulnerability=vulnerability,
         urgency=urgency,
         severity=severity,
         primary_resource=primary_resource,
         evidence=text,
-        confidence=0.80,
+        confidence=confidence,
         source=source,
         timestamp=timestamp,
     )
