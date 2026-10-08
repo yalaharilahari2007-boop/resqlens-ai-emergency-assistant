@@ -1,6 +1,11 @@
 import { Search } from "lucide-react";
 
-function FilterBar({ searchTerm, onSearch }) {
+function FilterBar({
+  searchTerm,
+  onSearch,
+  urgencyFilter,
+  onUrgencyChange,
+}) {
   return (
     <div className="filters">
       <div className="search-box">
@@ -14,7 +19,15 @@ function FilterBar({ searchTerm, onSearch }) {
         />
       </div>
 
-      <button>Urgency ▾</button>
+      <select
+        value={urgencyFilter}
+        onChange={(event) => onUrgencyChange(event.target.value)}
+      >
+        <option value="ALL">Urgency: All</option>
+        <option value="HIGH">Urgency: High</option>
+        <option value="MEDIUM">Urgency: Medium</option>
+      </select>
+
       <button>Status ▾</button>
       <button>Type ▾</button>
     </div>

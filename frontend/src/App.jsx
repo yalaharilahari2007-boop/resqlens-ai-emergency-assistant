@@ -39,17 +39,23 @@ const incidents = [
 
 function App() {
   const [searchTerm, setSearchTerm] = useState("");
+  const [urgencyFilter, setUrgencyFilter] = useState("ALL");
 
   const filteredIncidents = incidents.filter((incident) => {
     const search = searchTerm.toLowerCase();
 
-    return (
+    const matchesSearch =
       incident.id.toLowerCase().includes(search) ||
       incident.type.toLowerCase().includes(search) ||
       incident.urgency.toLowerCase().includes(search) ||
       incident.status.toLowerCase().includes(search) ||
-      incident.resourceNeeded.toLowerCase().includes(search)
-    );
+      incident.resourceNeeded.toLowerCase().includes(search);
+
+    const matchesUrgency =
+      urgencyFilter === "ALL" ||
+      incident.urgency === urgencyFilter;
+
+    return matchesSearch && matchesUrgency;
   });
 
   return (
@@ -78,6 +84,8 @@ function App() {
       <FilterBar
         searchTerm={searchTerm}
         onSearch={setSearchTerm}
+        urgencyFilter={urgencyFilter}
+        onUrgencyChange={setUrgencyFilter}
       />
     </div>
   );
