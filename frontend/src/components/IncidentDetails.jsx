@@ -22,28 +22,62 @@ function IncidentDetails({ incident, onClose }) {
         </button>
       </div>
 
-      <p>
-        <strong>Urgency:</strong> {incident.urgency}
-      </p>
+      <div className="details-grid">
+        <div>
+          <strong>{incident.urgency}</strong>
+          <span>Urgency</span>
+        </div>
 
-      <p>
-        <strong>People affected:</strong>{" "}
-        {incident.peopleAffected}
-      </p>
+        <div>
+          <strong>{incident.severity}</strong>
+          <span>Severity</span>
+        </div>
 
-      <p>
-        <strong>Resource:</strong>{" "}
-        {incident.resourceNeeded}
-      </p>
+        <div>
+          <strong>{incident.peopleAffected}</strong>
+          <span>People affected</span>
+        </div>
 
-      <p>
-        <strong>Status:</strong> {incident.status}
-      </p>
+        <div>
+          <strong>{incident.confidence}%</strong>
+          <span>Confidence</span>
+        </div>
+      </div>
 
-      <p>
-        <strong>Last updated:</strong>{" "}
-        {incident.updated}
-      </p>
+      <div className="details-section">
+        <h3>Location</h3>
+        <p>{incident.location}</p>
+      </div>
+
+      <div className="details-section">
+        <h3>Vulnerability</h3>
+        <p>{incident.vulnerability}</p>
+      </div>
+
+      <div className="details-section">
+        <h3>Primary Resource</h3>
+        <p>{incident.resourceNeeded}</p>
+      </div>
+
+      <div className="details-section">
+        <h3>Evidence</h3>
+        <p>{incident.evidence}</p>
+      </div>
+
+      <div className="details-section">
+        <h3>Why merged?</h3>
+        <p>{incident.mergeReason}</p>
+      </div>
+
+      <div className="details-section">
+        <h3>Current Status</h3>
+        <p>{incident.status}</p>
+      </div>
+
+      <div className="details-section">
+        <h3>Last Updated</h3>
+        <p>{incident.updated}</p>
+      </div>
     </div>
   );
 }

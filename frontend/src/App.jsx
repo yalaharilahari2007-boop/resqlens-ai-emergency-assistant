@@ -13,31 +13,54 @@ const incidents = [
     id: "INC-001",
     type: "Flood",
     urgency: "HIGH",
+    severity: "HIGH",
+    location: "Bengaluru",
     peopleAffected: 10,
+    vulnerability: "High-risk residents",
     resourceNeeded: "Rescue",
     status: "Rescue in Progress",
+    confidence: 92,
+    evidence:
+      "Multiple emergency reports from nearby locations",
+    mergeReason:
+      "Signals were geographically close and described the same flooding event.",
     updated: "2 min ago",
   },
   {
     id: "INC-002",
     type: "Fire",
     urgency: "HIGH",
+    severity: "HIGH",
+    location: "Bengaluru",
     peopleAffected: 18,
+    vulnerability: "Residents inside affected building",
     resourceNeeded: "Fire Rescue",
     status: "Active",
+    confidence: 88,
+    evidence:
+      "Emergency call reporting smoke and trapped residents",
+    mergeReason:
+      "Multiple reports referenced the same building and fire.",
     updated: "5 min ago",
   },
   {
     id: "INC-003",
     type: "Medical Emergency",
     urgency: "MEDIUM",
+    severity: "MEDIUM",
+    location: "Bengaluru",
     peopleAffected: 4,
+    vulnerability: "Patients requiring urgent care",
     resourceNeeded: "Ambulance",
     status: "Active",
+    confidence: 84,
+    evidence:
+      "Medical assistance requests from the same area",
+    mergeReason:
+      "Reports were close in location and time.",
     updated: "8 min ago",
   },
 ];
-
 function App() {
   const [searchTerm, setSearchTerm] = useState("");
   const [urgencyFilter, setUrgencyFilter] = useState("ALL");
