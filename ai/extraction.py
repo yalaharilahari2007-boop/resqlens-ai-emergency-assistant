@@ -4,37 +4,50 @@ from ai.incident_dna import IncidentDNA
 from ai.location_extraction import extract_location
 
 
-# ============================================================
-# KEYWORDS
-# ============================================================
-
 MEDICAL_KEYWORDS = [
     "medical",
     "medcal",
-    "medical shop",
+    "medikal",
+    "medcl",
+    "medic",
+    "medicine",
+    "medication",
     "insulin",
+    "inslen",
+    "inslin",
+    "insln",
     "patient",
+    "peshent",
+    "pation",
     "doctor",
     "hospital",
     "ambulance",
-    "medikal",
-    "medcl",
-    "medicine",
-    "medication",
+    "ambulnce",
     "heart attack",
     "stroke",
     "breathing",
     "breathless",
     "unconscious",
+
+    # Urdu / mixed-script Whisper output
     "اینسلن",
     "اینسولین",
     "میڈکل",
     "میدکل",
+    "میڈیکل",
     "پیشن",
     "پیشنٹ",
     "ڈاکٹر",
     "ہسپتال",
+
+    # Telugu / mixed-script Whisper output
+    "డాక్టర్",
+    "మెడికల్",
+    "ఇన్సులిన్",
+    "పేషెంట్",
+    "అంబులెన్స్",
 ]
+
 
 FIRE_KEYWORDS = [
     "fire",
@@ -45,6 +58,7 @@ FIRE_KEYWORDS = [
     "burn",
     "blaze",
 ]
+
 
 ACCIDENT_KEYWORDS = [
     "accident",
@@ -58,6 +72,7 @@ ACCIDENT_KEYWORDS = [
     "hit by vehicle",
 ]
 
+
 FLOOD_KEYWORDS = [
     "flood",
     "flooding",
@@ -67,6 +82,7 @@ FLOOD_KEYWORDS = [
     "submerged",
 ]
 
+
 EARTHQUAKE_KEYWORDS = [
     "earthquake",
     "earth quake",
@@ -74,6 +90,7 @@ EARTHQUAKE_KEYWORDS = [
     "shaking",
     "ground shaking",
 ]
+
 
 COLLAPSE_KEYWORDS = [
     "building collapse",
@@ -84,12 +101,14 @@ COLLAPSE_KEYWORDS = [
     "collapse",
 ]
 
+
 EXPLOSION_KEYWORDS = [
     "explosion",
     "exploded",
     "blast",
     "bomb blast",
 ]
+
 
 MISSING_PERSON_KEYWORDS = [
     "missing person",
@@ -100,6 +119,7 @@ MISSING_PERSON_KEYWORDS = [
     "can't find",
 ]
 
+
 DROWNING_KEYWORDS = [
     "drowning",
     "drowned",
@@ -107,6 +127,7 @@ DROWNING_KEYWORDS = [
     "fallen into water",
     "fell into water",
 ]
+
 
 RESCUE_KEYWORDS = [
     "rescue",
@@ -118,6 +139,7 @@ RESCUE_KEYWORDS = [
     "cannot escape",
     "can't escape",
 ]
+
 
 ELDERLY_KEYWORDS = [
     "elderly",
@@ -134,6 +156,7 @@ ELDERLY_KEYWORDS = [
     "بوڑھی",
 ]
 
+
 CHILD_KEYWORDS = [
     "child",
     "children",
@@ -143,6 +166,7 @@ CHILD_KEYWORDS = [
     "boy",
     "girl",
 ]
+
 
 CRITICAL_KEYWORDS = [
     "unconscious",
@@ -160,6 +184,7 @@ CRITICAL_KEYWORDS = [
     "blast",
 ]
 
+
 HIGH_URGENCY_KEYWORDS = [
     "injured",
     "injury",
@@ -168,17 +193,30 @@ HIGH_URGENCY_KEYWORDS = [
     "ambulance",
     "rescue",
     "insulin",
+    "inslen",
+    "inslin",
+    "insln",
     "medical",
+    "medcal",
+    "medikal",
+    "medcl",
     "flood",
     "earthquake",
     "collapse",
     "missing",
+
+    # Common noisy Whisper medical forms
+    "اینسلن",
+    "اینسولین",
+    "میڈکل",
+    "میدکل",
+    "میڈیکل",
+    "پیشن",
+    "پیشنٹ",
+    "ڈاکٹر",
+    "ہسپتال",
 ]
 
-
-# ============================================================
-# NUMBER WORDS
-# ============================================================
 
 NUMBER_WORDS = {
     "one": 1,
@@ -204,10 +242,6 @@ NUMBER_WORDS = {
 }
 
 
-# ============================================================
-# HELPERS
-# ============================================================
-
 def contains_any(text: str, keywords: list[str]) -> bool:
     text_lower = text.lower()
 
@@ -216,10 +250,6 @@ def contains_any(text: str, keywords: list[str]) -> bool:
         for keyword in keywords
     )
 
-
-# ============================================================
-# PEOPLE AFFECTED
-# ============================================================
 
 def extract_people_affected(text: str) -> int | None:
     """
@@ -265,10 +295,6 @@ def extract_people_affected(text: str) -> int | None:
 
     return None
 
-
-# ============================================================
-# INCIDENT TYPE
-# ============================================================
 
 def detect_incident_type(
     text: str,
@@ -360,10 +386,6 @@ def detect_incident_type(
     )
 
 
-# ============================================================
-# VULNERABILITY
-# ============================================================
-
 def detect_vulnerability(text: str) -> str | None:
     """
     Identify vulnerability only when there is evidence.
@@ -387,10 +409,6 @@ def detect_vulnerability(text: str) -> str | None:
     return None
 
 
-# ============================================================
-# URGENCY + SEVERITY
-# ============================================================
-
 def detect_urgency_and_severity(
     text: str,
 ) -> tuple[str, str, str]:
@@ -400,13 +418,13 @@ def detect_urgency_and_severity(
         2. Severity
         3. Reason for the priority level
 
-    critical:
+    Critical:
         Immediate life-threatening situation.
 
-    high:
+    High:
         Serious emergency requiring rapid response.
 
-    medium:
+    Medium:
         Emergency requiring response but without
         explicit critical/high-risk evidence.
     """
@@ -433,10 +451,6 @@ def detect_urgency_and_severity(
         "Emergency evidence is present, but no critical or high-urgency indicator was detected.",
     )
 
-
-# ============================================================
-# INCIDENT EXTRACTION
-# ============================================================
 
 def extract_incident(
     text: str,
@@ -475,18 +489,10 @@ def extract_incident(
             timestamp=timestamp,
         )
 
-    # --------------------------------------------------------
-    # Location
-    # --------------------------------------------------------
-
     location = location_hint
 
     if not location:
         location = extract_location(text)
-
-    # --------------------------------------------------------
-    # Incident type + resource + explanation
-    # --------------------------------------------------------
 
     (
         incident_type,
@@ -494,15 +500,7 @@ def extract_incident(
         classification_reason,
     ) = detect_incident_type(text)
 
-    # --------------------------------------------------------
-    # Vulnerability
-    # --------------------------------------------------------
-
     vulnerability = detect_vulnerability(text)
-
-    # --------------------------------------------------------
-    # Urgency + severity + explanation
-    # --------------------------------------------------------
 
     (
         urgency,
@@ -510,15 +508,7 @@ def extract_incident(
         urgency_reason,
     ) = detect_urgency_and_severity(text)
 
-    # --------------------------------------------------------
-    # People affected
-    # --------------------------------------------------------
-
     people_affected = extract_people_affected(text)
-
-    # --------------------------------------------------------
-    # Confidence
-    # --------------------------------------------------------
 
     confidence = 0.80
 
@@ -535,10 +525,6 @@ def extract_incident(
         min(confidence, 0.95),
         2,
     )
-
-    # --------------------------------------------------------
-    # Incident DNA
-    # --------------------------------------------------------
 
     return IncidentDNA(
         incident_type=incident_type,
