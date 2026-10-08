@@ -43,10 +43,32 @@ class Incident(Base):
         index=True,
     )
 
+    severity: Mapped[str] = mapped_column(
+        String(20),
+        default="MEDIUM",
+        nullable=False,
+        index=True,
+    )
+
     people_affected: Mapped[int] = mapped_column(
         Integer,
         default=0,
         nullable=False,
+    )
+
+    vulnerability: Mapped[str | None] = mapped_column(
+        String(255),
+        nullable=True,
+    )
+
+    primary_resource: Mapped[str | None] = mapped_column(
+        String(100),
+        nullable=True,
+    )
+
+    confidence: Mapped[float | None] = mapped_column(
+        Float,
+        nullable=True,
     )
 
     status: Mapped[str] = mapped_column(
@@ -76,6 +98,7 @@ class Incident(Base):
             f"incident_type='{self.incident_type}', "
             f"location='{self.location}', "
             f"urgency='{self.urgency}', "
+            f"severity='{self.severity}', "
             f"status='{self.status}'"
             f")>"
         )
