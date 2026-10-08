@@ -2,6 +2,7 @@ import "./App.css";
 import Header from "./components/Header";
 import IncidentMap from "./components/IncidentMap";
 import IncidentList from "./components/IncidentList";
+import FilterBar from "./components/FilterBar";
 const incidents = [
   {
     id: "INC-001",
@@ -57,16 +58,7 @@ function App() {
 
       </main>
 
-      <div className="filters">
-        <input
-          type="text"
-          placeholder="Search incidents..."
-        />
-
-        <button>Urgency ▾</button>
-        <button>Status ▾</button>
-        <button>Type ▾</button>
-      </div>
+     <FilterBar />
     </div>
   );
 }
