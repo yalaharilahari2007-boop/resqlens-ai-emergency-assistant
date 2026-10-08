@@ -109,6 +109,24 @@ function IncidentMap() {
           );
         })}
       </MapContainer>
+      <div className="map-legend">
+  <strong>Incident Severity</strong>
+
+  <div>
+    <span className="legend-dot high"></span>
+    HIGH
+  </div>
+
+  <div>
+    <span className="legend-dot medium"></span>
+    MEDIUM
+  </div>
+
+  <div>
+    <span className="legend-dot low"></span>
+    LOW
+  </div>
+</div>
     </div>
   );
 }

@@ -256,3 +256,47 @@ body {
     min-width: 100%;
   }
 }
+.map-legend {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  z-index: 1000;
+  background: #ffffff;
+  border: 1px solid #dfe4e8;
+  border-radius: 8px;
+  padding: 12px;
+  font-size: 11px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.map-legend strong {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 12px;
+}
+
+.map-legend div {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 5px;
+}
+
+.legend-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.legend-dot.high {
+  background: #b3261e;
+}
+
+.legend-dot.medium {
+  background: #d98b00;
+}
+
+.legend-dot.low {
+  background: #20a464;
+}
