@@ -1,17 +1,36 @@
 import "./App.css";
 import Header from "./components/Header";
-import IncidentCard from "./components/IncidentCard";
 import IncidentMap from "./components/IncidentMap";
-
-const incident = {
-  id: "INC-001",
-  type: "Flood",
-  urgency: "HIGH",
-  peopleAffected: 10,
-  resourceNeeded: "Rescue",
-  status: "Rescue in Progress",
-  updated: "2 min ago",
-};
+import IncidentList from "./components/IncidentList";
+const incidents = [
+  {
+    id: "INC-001",
+    type: "Flood",
+    urgency: "HIGH",
+    peopleAffected: 10,
+    resourceNeeded: "Rescue",
+    status: "Rescue in Progress",
+    updated: "2 min ago",
+  },
+  {
+    id: "INC-002",
+    type: "Fire",
+    urgency: "HIGH",
+    peopleAffected: 18,
+    resourceNeeded: "Fire Rescue",
+    status: "Active",
+    updated: "5 min ago",
+  },
+  {
+    id: "INC-003",
+    type: "Medical Emergency",
+    urgency: "MEDIUM",
+    peopleAffected: 4,
+    resourceNeeded: "Ambulance",
+    status: "Active",
+    updated: "8 min ago",
+  },
+];
 
 function App() {
   return (
@@ -25,7 +44,7 @@ function App() {
             <h2>Incident Map</h2>
           </div>
 
-         <IncidentMap />
+          <IncidentMap />
         </section>
 
         <section className="incident-section">
@@ -33,8 +52,7 @@ function App() {
             <h2>Active Incidents</h2>
             <span>12 Active</span>
           </div>
-
-          <IncidentCard incident={incident} />
+          <IncidentList incidents={incidents} />
         </section>
 
       </main>
