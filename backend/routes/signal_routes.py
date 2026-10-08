@@ -2,8 +2,12 @@ from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
 from backend.database import get_db
-from backend.models.signal import Signal
 from backend.schemas.signal import SignalCreate, SignalResponse
+from backend.services.signal_service import (
+    create_signal,
+    get_all_signals,
+    get_signal_by_id,
+)
 
 
 router = APIRouter(
@@ -17,30 +21,18 @@ router = APIRouter(
     response_model=SignalResponse,
     status_code=201,
 )
-def create_signal(
+def create_signal_route(
     signal_data: SignalCreate,
     db: Session = Depends(get_db),
 ):
     """
-    Receive and store a new signal.
+    Receive and store a new raw signal.
     """
 
-    signal = Signal(
-        source=signal_data.source,
-        signal_type=signal_data.signal_type,
-        content=signal_data.content,
-        timestamp=signal_data.timestamp,
-        location_text=signal_data.location_text,
-        latitude=signal_data.latitude,
-        longitude=signal_data.longitude,
-        status="RECEIVED",
+    return create_signal(
+        db,
+        signal_data,
     )
-
-    db.add(signal)
-    db.commit()
-    db.refresh(signal)
-
-    return signal
 
 
 @router.get(
@@ -54,11 +46,7 @@ def get_signals(
     Return all received signals.
     """
 
-    return (
-        db.query(Signal)
-        .order_by(Signal.timestamp.desc())
-        .all()
-    )
+    return get_all_signals(db)
 
 
 @router.get(
@@ -73,10 +61,9 @@ def get_signal(
     Return a single signal by ID.
     """
 
-    signal = (
-        db.query(Signal)
-        .filter(Signal.id == signal_id)
-        .first()
+    signal = get_signal_by_id(
+        db,
+        signal_id,
     )
 
     if signal is None:

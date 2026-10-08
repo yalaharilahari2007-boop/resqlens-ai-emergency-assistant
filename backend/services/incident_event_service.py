@@ -8,9 +8,6 @@ def create_incident_event(
     db: Session,
     event_data: IncidentEventCreate,
 ) -> IncidentEvent:
-    """
-    Create and store a new incident event.
-    """
 
     event = IncidentEvent(
         incident_id=event_data.incident_id,
@@ -26,34 +23,3 @@ def create_incident_event(
     db.refresh(event)
 
     return event
-
-
-def get_incident_events(
-    db: Session,
-    incident_id: int,
-) -> list[IncidentEvent]:
-    """
-    Return all events belonging to an incident.
-    """
-
-    return (
-        db.query(IncidentEvent)
-        .filter(IncidentEvent.incident_id == incident_id)
-        .order_by(IncidentEvent.event_time.desc())
-        .all()
-    )
-
-
-def get_incident_event_by_id(
-    db: Session,
-    event_id: int,
-) -> IncidentEvent | None:
-    """
-    Return a single incident event by ID.
-    """
-
-    return (
-        db.query(IncidentEvent)
-        .filter(IncidentEvent.id == event_id)
-        .first()
-    )

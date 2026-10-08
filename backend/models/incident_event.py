@@ -52,13 +52,3 @@ class IncidentEvent(Base):
         default=datetime.utcnow,
         nullable=False,
     )
-
-    def __repr__(self) -> str:
-        return (
-            f"<IncidentEvent("
-            f"id={self.id}, "
-            f"incident_id={self.incident_id}, "
-            f"event_type='{self.event_type}', "
-            f"event_time={self.event_time}"
-            f")>"
-        )
