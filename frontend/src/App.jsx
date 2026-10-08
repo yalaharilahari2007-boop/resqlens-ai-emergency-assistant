@@ -6,6 +6,7 @@ import Header from "./components/Header";
 import IncidentMap from "./components/IncidentMap";
 import IncidentList from "./components/IncidentList";
 import FilterBar from "./components/FilterBar";
+import IncidentDetails from "./components/IncidentDetails";
 
 const incidents = [
   {
@@ -42,6 +43,8 @@ function App() {
   const [urgencyFilter, setUrgencyFilter] = useState("ALL");
   const [statusFilter, setStatusFilter] = useState("ALL");
   const [typeFilter, setTypeFilter] = useState("ALL");
+  const [selectedIncident, setSelectedIncident] =
+    useState(null);
 
   const filteredIncidents = incidents.filter((incident) => {
     const search = searchTerm.toLowerCase();
@@ -92,9 +95,19 @@ function App() {
             <span>{filteredIncidents.length} Active</span>
           </div>
 
-          <IncidentList incidents={filteredIncidents} />
+          <IncidentList
+            incidents={filteredIncidents}
+            onSelect={setSelectedIncident}
+          />
         </section>
-      </main>
+           </main>
+
+      {selectedIncident && (
+        <IncidentDetails
+          incident={selectedIncident}
+          onClose={() => setSelectedIncident(null)}
+        />
+      )}
 
       <FilterBar
         searchTerm={searchTerm}

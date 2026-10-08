@@ -1,6 +1,9 @@
-function IncidentCard({ incident }) {
+function IncidentCard({ incident, onSelect }) {
   return (
-    <div className="incident-card">
+   <div
+  className="incident-card"
+  onClick={() => onSelect(incident)}
+>
       <div className="card-top">
         <div>
           <span className="incident-id">
