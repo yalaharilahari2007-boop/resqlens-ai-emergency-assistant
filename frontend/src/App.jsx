@@ -11,6 +11,8 @@ import IncidentDetails from "./components/IncidentDetails";
 const incidents = [
   {
     id: "INC-001",
+    latitude: 12.9716,
+    longitude: 77.5946,
     type: "Flood",
     urgency: "HIGH",
     severity: "HIGH",
@@ -24,37 +26,39 @@ const incidents = [
       "Multiple emergency reports from nearby locations",
     mergeReason:
       "Signals were geographically close and described the same flooding event.",
-      timeline: [
-  {
-    time: "09:12",
-    title: "Incident detected",
-    description: "3 people initially reported affected.",
-  },
-  {
-    time: "09:27",
-    title: "People affected increased",
-    description: "3 → 8 people affected.",
-  },
-  {
-    time: "09:41",
-    title: "Severity increased",
-    description: "MEDIUM → HIGH.",
-  },
-  {
-    time: "10:05",
-    title: "People affected increased",
-    description: "8 → 15 people affected.",
-  },
-  {
-    time: "10:22",
-    title: "Rescue started",
-    description: "Rescue resources were dispatched.",
-  },
-],
+    timeline: [
+      {
+        time: "09:12",
+        title: "Incident detected",
+        description: "3 people initially reported affected.",
+      },
+      {
+        time: "09:27",
+        title: "People affected increased",
+        description: "3 → 8 people affected.",
+      },
+      {
+        time: "09:41",
+        title: "Severity increased",
+        description: "MEDIUM → HIGH.",
+      },
+      {
+        time: "10:05",
+        title: "People affected increased",
+        description: "8 → 15 people affected.",
+      },
+      {
+        time: "10:22",
+        title: "Rescue started",
+        description: "Rescue resources were dispatched.",
+      },
+    ],
     updated: "2 min ago",
   },
   {
     id: "INC-002",
+    latitude: 12.9784,
+    longitude: 77.606,
     type: "Fire",
     urgency: "HIGH",
     severity: "HIGH",
@@ -72,6 +76,8 @@ const incidents = [
   },
   {
     id: "INC-003",
+    latitude: 12.965,
+    longitude: 77.58,
     type: "Medical Emergency",
     urgency: "MEDIUM",
     severity: "MEDIUM",
@@ -136,7 +142,7 @@ function App() {
             <h2>Incident Map</h2>
           </div>
 
-          <IncidentMap />
+          <IncidentMap incidents={incidents} />
         </section>
 
         <section className="incident-section">
@@ -150,7 +156,7 @@ function App() {
             onSelect={setSelectedIncident}
           />
         </section>
-           </main>
+      </main>
 
       {selectedIncident && (
         <IncidentDetails

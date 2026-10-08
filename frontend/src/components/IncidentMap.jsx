@@ -7,32 +7,7 @@ import {
 
 import "leaflet/dist/leaflet.css";
 
-const incidents = [
-  {
-    id: "INC-001",
-    type: "Flood",
-    peopleAffected: 10,
-    latitude: 12.9716,
-    longitude: 77.5946,
-    urgency: "HIGH",
-  },
-  {
-    id: "INC-002",
-    type: "Fire",
-    peopleAffected: 18,
-    latitude: 12.9784,
-    longitude: 77.606,
-    urgency: "HIGH",
-  },
-  {
-    id: "INC-003",
-    type: "Medical Emergency",
-    peopleAffected: 4,
-    latitude: 12.965,
-    longitude: 77.58,
-    urgency: "MEDIUM",
-  },
-];
+
 
 function getUrgencyStyle(urgency) {
   if (urgency === "HIGH") {
@@ -58,7 +33,7 @@ function getUrgencyStyle(urgency) {
   };
 }
 
-function IncidentMap() {
+function IncidentMap({ incidents }) {
   return (
     <div className="map">
       <MapContainer
