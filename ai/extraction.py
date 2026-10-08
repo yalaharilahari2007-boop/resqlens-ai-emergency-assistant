@@ -270,46 +270,94 @@ def extract_people_affected(text: str) -> int | None:
 # INCIDENT TYPE
 # ============================================================
 
-def detect_incident_type(text: str) -> tuple[str, str]:
+def detect_incident_type(
+    text: str,
+) -> tuple[str, str, str]:
     """
-    Determine the main emergency type and primary resource.
+    Determine:
+        1. Incident type
+        2. Primary response resource
+        3. Classification reason
 
     More specific emergency types are checked before
     broader categories.
     """
 
-    # Drowning must come before flood.
     if contains_any(text, DROWNING_KEYWORDS):
-        return "drowning", "water rescue / ambulance"
+        return (
+            "drowning",
+            "water rescue / ambulance",
+            "Signal contains drowning-related evidence.",
+        )
 
     if contains_any(text, EXPLOSION_KEYWORDS):
-        return "explosion", "fire and rescue"
+        return (
+            "explosion",
+            "fire and rescue",
+            "Signal contains explosion or blast-related evidence.",
+        )
 
     if contains_any(text, COLLAPSE_KEYWORDS):
-        return "building collapse", "search and rescue"
+        return (
+            "building collapse",
+            "search and rescue",
+            "Signal contains building-collapse evidence.",
+        )
 
     if contains_any(text, FIRE_KEYWORDS):
-        return "fire", "fire and rescue"
+        return (
+            "fire",
+            "fire and rescue",
+            "Signal contains fire, flame, smoke, or burning evidence.",
+        )
 
     if contains_any(text, FLOOD_KEYWORDS):
-        return "flood", "flood rescue"
+        return (
+            "flood",
+            "flood rescue",
+            "Signal contains flooding or rising-water evidence.",
+        )
 
     if contains_any(text, EARTHQUAKE_KEYWORDS):
-        return "earthquake", "disaster response"
+        return (
+            "earthquake",
+            "disaster response",
+            "Signal contains earthquake or ground-shaking evidence.",
+        )
 
     if contains_any(text, ACCIDENT_KEYWORDS):
-        return "accident", "ambulance / rescue"
+        return (
+            "accident",
+            "ambulance / rescue",
+            "Signal contains accident, crash, or collision evidence.",
+        )
 
     if contains_any(text, MISSING_PERSON_KEYWORDS):
-        return "missing person", "search and rescue"
+        return (
+            "missing person",
+            "search and rescue",
+            "Signal contains missing-person evidence.",
+        )
 
     if contains_any(text, MEDICAL_KEYWORDS):
-        return "medical emergency", "medical assistance / ambulance"
+        return (
+            "medical emergency",
+            "medical assistance / ambulance",
+            "Signal contains medical-emergency evidence.",
+        )
 
     if contains_any(text, RESCUE_KEYWORDS):
-        return "rescue emergency", "search and rescue"
+        return (
+            "rescue emergency",
+            "search and rescue",
+            "Signal contains rescue, trapped, or stuck-person evidence.",
+        )
 
-    return "emergency", "emergency response"
+    return (
+        "emergency",
+        "emergency response",
+        "Signal indicates an emergency but no specific type was identified.",
+    )
 
 
 # ============================================================
@@ -343,9 +391,14 @@ def detect_vulnerability(text: str) -> str | None:
 # URGENCY + SEVERITY
 # ============================================================
 
-def detect_urgency_and_severity(text: str) -> tuple[str, str]:
+def detect_urgency_and_severity(
+    text: str,
+) -> tuple[str, str, str]:
     """
-    Determine urgency and severity from explicit evidence.
+    Determine:
+        1. Urgency
+        2. Severity
+        3. Reason for the priority level
 
     critical:
         Immediate life-threatening situation.
@@ -361,12 +414,24 @@ def detect_urgency_and_severity(text: str) -> tuple[str, str]:
     text_lower = text.lower()
 
     if contains_any(text_lower, CRITICAL_KEYWORDS):
-        return "critical", "critical"
+        return (
+            "critical",
+            "critical",
+            "Signal contains evidence of an immediate life-threatening situation.",
+        )
 
     if contains_any(text_lower, HIGH_URGENCY_KEYWORDS):
-        return "high", "high"
+        return (
+            "high",
+            "high",
+            "Signal contains evidence requiring rapid emergency response.",
+        )
 
-    return "medium", "medium"
+    return (
+        "medium",
+        "medium",
+        "Emergency evidence is present, but no critical or high-urgency indicator was detected.",
+    )
 
 
 # ============================================================
@@ -385,8 +450,8 @@ def extract_incident(
     Convert a noisy emergency signal into structured Incident DNA.
 
     Location priority:
-    1. Structured dataset location
-    2. Transcript-based location extraction
+        1. Structured dataset location
+        2. Transcript-based location extraction
 
     Coordinates are never invented.
     """
@@ -403,6 +468,8 @@ def extract_incident(
             severity="unknown",
             primary_resource=None,
             evidence=text,
+            classification_reason=None,
+            urgency_reason=None,
             confidence=0.0,
             source=source,
             timestamp=timestamp,
@@ -418,10 +485,14 @@ def extract_incident(
         location = extract_location(text)
 
     # --------------------------------------------------------
-    # Incident type + resource
+    # Incident type + resource + explanation
     # --------------------------------------------------------
 
-    incident_type, primary_resource = detect_incident_type(text)
+    (
+        incident_type,
+        primary_resource,
+        classification_reason,
+    ) = detect_incident_type(text)
 
     # --------------------------------------------------------
     # Vulnerability
@@ -430,10 +501,14 @@ def extract_incident(
     vulnerability = detect_vulnerability(text)
 
     # --------------------------------------------------------
-    # Urgency + severity
+    # Urgency + severity + explanation
     # --------------------------------------------------------
 
-    urgency, severity = detect_urgency_and_severity(text)
+    (
+        urgency,
+        severity,
+        urgency_reason,
+    ) = detect_urgency_and_severity(text)
 
     # --------------------------------------------------------
     # People affected
@@ -456,7 +531,10 @@ def extract_incident(
     if incident_type != "emergency":
         confidence += 0.05
 
-    confidence = round(min(confidence, 0.95), 2)
+    confidence = round(
+        min(confidence, 0.95),
+        2,
+    )
 
     # --------------------------------------------------------
     # Incident DNA
@@ -473,6 +551,8 @@ def extract_incident(
         severity=severity,
         primary_resource=primary_resource,
         evidence=text,
+        classification_reason=classification_reason,
+        urgency_reason=urgency_reason,
         confidence=confidence,
         source=source,
         timestamp=timestamp,
