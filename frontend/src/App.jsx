@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import "./App.css";
 
@@ -9,8 +9,9 @@ import FilterBar from "./components/FilterBar";
 import IncidentDetails from "./components/IncidentDetails";
 import HourlyPulse from "./components/HourlyPulse";
 import RiskIndicator from "./components/RiskIndicator";
+import { getIncidents } from "./services/api";
 
-const incidents = [
+const mockIncidents = [
   {
     id: "INC-001",
     latitude: 12.9716,
@@ -96,13 +97,48 @@ const incidents = [
     updated: "8 min ago",
   },
 ];
+
 function App() {
+  const [incidents, setIncidents] =
+    useState(mockIncidents);
+
   const [searchTerm, setSearchTerm] = useState("");
-  const [urgencyFilter, setUrgencyFilter] = useState("ALL");
-  const [statusFilter, setStatusFilter] = useState("ALL");
-  const [typeFilter, setTypeFilter] = useState("ALL");
+  const [urgencyFilter, setUrgencyFilter] =
+    useState("ALL");
+  const [statusFilter, setStatusFilter] =
+    useState("ALL");
+  const [typeFilter, setTypeFilter] =
+    useState("ALL");
   const [selectedIncident, setSelectedIncident] =
     useState(null);
+
+  useEffect(() => {
+    const useBackend =
+      import.meta.env.VITE_USE_BACKEND === "true";
+
+    if (!useBackend) {
+      return;
+    }
+
+    async function loadIncidents() {
+      try {
+        const data = await getIncidents();
+
+        if (Array.isArray(data)) {
+          setIncidents(data);
+        }
+      } catch (error) {
+        console.warn(
+          "Backend unavailable. Using mock incidents.",
+          error
+        );
+
+        setIncidents(mockIncidents);
+      }
+    }
+
+    loadIncidents();
+  }, []);
 
   const filteredIncidents = incidents.filter((incident) => {
     const search = searchTerm.toLowerCase();
@@ -137,14 +173,10 @@ function App() {
   return (
     <div className="app">
       <Header />
+
       <HourlyPulse />
-      <Header />
 
-<HourlyPulse />
-
-<RiskIndicator />
-
-<main className="dashboard"></main>
+      <RiskIndicator />
 
       <main className="dashboard">
         <section className="map-section">
@@ -158,7 +190,9 @@ function App() {
         <section className="incident-section">
           <div className="section-title">
             <h2>Active Incidents</h2>
-            <span>{filteredIncidents.length} Active</span>
+            <span>
+              {filteredIncidents.length} Active
+            </span>
           </div>
 
           <IncidentList
