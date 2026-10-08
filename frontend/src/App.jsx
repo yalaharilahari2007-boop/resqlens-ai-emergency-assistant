@@ -8,6 +8,7 @@ import IncidentList from "./components/IncidentList";
 import FilterBar from "./components/FilterBar";
 import IncidentDetails from "./components/IncidentDetails";
 import HourlyPulse from "./components/HourlyPulse";
+import RiskIndicator from "./components/RiskIndicator";
 
 const incidents = [
   {
@@ -137,6 +138,13 @@ function App() {
     <div className="app">
       <Header />
       <HourlyPulse />
+      <Header />
+
+<HourlyPulse />
+
+<RiskIndicator />
+
+<main className="dashboard"></main>
 
       <main className="dashboard">
         <section className="map-section">

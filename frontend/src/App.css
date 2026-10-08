@@ -360,3 +360,58 @@ body {
     grid-template-columns: 1fr 1fr;
   }
 }
+.risk-indicator {
+  margin: 16px 32px 0;
+  background: #ffffff;
+  border: 1px solid #dfe4e8;
+  border-radius: 10px;
+  padding: 18px 20px;
+}
+
+.risk-header h2 {
+  margin: 0;
+  font-size: 17px;
+}
+
+.risk-header p {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: #68737d;
+}
+
+.risk-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.risk-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px;
+  background: #f5f7f8;
+  border-radius: 7px;
+}
+
+.risk-level {
+  min-width: 58px;
+  padding: 5px 7px;
+  border-radius: 5px;
+  background: #fff0ee;
+  color: #b3261e;
+  text-align: center;
+  font-size: 10px;
+  font-weight: bold;
+}
+
+.risk-content strong {
+  font-size: 13px;
+}
+
+.risk-content p {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: #68737d;
+}
