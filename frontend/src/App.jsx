@@ -1,8 +1,12 @@
+import { useState } from "react";
+
 import "./App.css";
+
 import Header from "./components/Header";
 import IncidentMap from "./components/IncidentMap";
 import IncidentList from "./components/IncidentList";
 import FilterBar from "./components/FilterBar";
+
 const incidents = [
   {
     id: "INC-001",
@@ -34,12 +38,25 @@ const incidents = [
 ];
 
 function App() {
+  const [searchTerm, setSearchTerm] = useState("");
+
+  const filteredIncidents = incidents.filter((incident) => {
+    const search = searchTerm.toLowerCase();
+
+    return (
+      incident.id.toLowerCase().includes(search) ||
+      incident.type.toLowerCase().includes(search) ||
+      incident.urgency.toLowerCase().includes(search) ||
+      incident.status.toLowerCase().includes(search) ||
+      incident.resourceNeeded.toLowerCase().includes(search)
+    );
+  });
+
   return (
     <div className="app">
       <Header />
 
       <main className="dashboard">
-
         <section className="map-section">
           <div className="section-title">
             <h2>Incident Map</h2>
@@ -51,14 +68,17 @@ function App() {
         <section className="incident-section">
           <div className="section-title">
             <h2>Active Incidents</h2>
-            <span>12 Active</span>
+            <span>{filteredIncidents.length} Active</span>
           </div>
-          <IncidentList incidents={incidents} />
-        </section>
 
+          <IncidentList incidents={filteredIncidents} />
+        </section>
       </main>
 
-     <FilterBar />
+      <FilterBar
+        searchTerm={searchTerm}
+        onSearch={setSearchTerm}
+      />
     </div>
   );
 }
