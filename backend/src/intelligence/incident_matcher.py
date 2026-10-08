@@ -1,3 +1,4 @@
+from datetime import datetime
 from math import radians, sin, cos, sqrt, atan2
 from rapidfuzz import fuzz
 
@@ -51,7 +52,17 @@ def location_score(lat1, lon1, lat2, lon2):
 
 
 def time_score(timestamp1, timestamp2):
-    """Give a score based on time difference."""
+    """
+    Compare timestamps.
+    Maximum score = 20.
+    Supports both datetime objects and ISO timestamp strings.
+    """
+
+    if isinstance(timestamp1, str):
+        timestamp1 = datetime.fromisoformat(timestamp1)
+
+    if isinstance(timestamp2, str):
+        timestamp2 = datetime.fromisoformat(timestamp2)
 
     difference_minutes = abs(
         (timestamp1 - timestamp2).total_seconds()
