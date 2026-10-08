@@ -1,3 +1,4 @@
+import re
 from ai.incident_dna import IncidentDNA
 from ai.location_extraction import extract_location
 
@@ -53,6 +54,55 @@ def contains_any(text: str, keywords: list[str]) -> bool:
     text_lower = text.lower()
     return any(keyword.lower() in text_lower for keyword in keywords)
 
+NUMBER_WORDS = {
+    "one": 1,
+    "two": 2,
+    "three": 3,
+    "four": 4,
+    "five": 5,
+    "six": 6,
+    "seven": 7,
+    "eight": 8,
+    "nine": 9,
+    "ten": 10,
+}
+
+
+def extract_people_affected(text: str) -> int | None:
+    """
+    Extract an explicitly mentioned number of affected people.
+
+    Returns None when the transcript does not provide
+    enough evidence instead of guessing.
+    """
+
+    if not text:
+        return None
+
+    text_lower = text.lower()
+
+    patterns = [
+        r"\b(\d+)\s+(?:people|persons|person|patients|patient|victims|victim|injured|trapped)\b",
+        r"\b(?:people|persons|patients|victims)\s*[:\-]?\s*(\d+)\b",
+        r"\b(one|two|three|four|five|six|seven|eight|nine|ten)\s+"
+        r"(?:people|persons|person|patients|patient|victims|victim|injured|trapped)\b",
+    ]
+
+    for pattern in patterns:
+        match = re.search(pattern, text_lower)
+
+        if not match:
+            continue
+
+        value = match.group(1)
+
+        if value.isdigit():
+            return int(value)
+
+        if value in NUMBER_WORDS:
+            return NUMBER_WORDS[value]
+
+    return None
 
 def extract_incident(
     text: str,
@@ -130,7 +180,7 @@ def extract_incident(
         location=location,
         latitude=latitude,
         longitude=longitude,
-        people_affected=1,
+        people_affected=extract_people_affected(text),
         vulnerability=vulnerability,
         urgency=urgency,
         severity=severity,
