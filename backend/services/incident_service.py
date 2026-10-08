@@ -86,3 +86,34 @@ def update_incident(
     db.refresh(incident)
 
     return incident
+
+
+def get_active_incidents(
+    db: Session,
+) -> list[Incident]:
+    """
+    Return currently active incidents.
+    """
+
+    return (
+        db.query(Incident)
+        .filter(Incident.status == "ACTIVE")
+        .order_by(Incident.updated_at.desc())
+        .all()
+    )
+
+
+def get_recent_incidents(
+    db: Session,
+    limit: int = 20,
+) -> list[Incident]:
+    """
+    Return the most recently created incidents.
+    """
+
+    return (
+        db.query(Incident)
+        .order_by(Incident.created_at.desc())
+        .limit(limit)
+        .all()
+    )
