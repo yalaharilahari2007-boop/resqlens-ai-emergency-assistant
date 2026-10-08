@@ -188,6 +188,16 @@ setDataSource("DEMO");
 <HourlyPulse />
 
       <RiskIndicator />
+      <FilterBar
+  searchTerm={searchTerm}
+  onSearch={setSearchTerm}
+  urgencyFilter={urgencyFilter}
+  onUrgencyChange={setUrgencyFilter}
+  statusFilter={statusFilter}
+  onStatusChange={setStatusFilter}
+  typeFilter={typeFilter}
+  onTypeChange={setTypeFilter}
+/>
 
       <main className="dashboard">
         <section className="map-section">
@@ -220,16 +230,7 @@ setDataSource("DEMO");
         />
       )}
 
-      <FilterBar
-        searchTerm={searchTerm}
-        onSearch={setSearchTerm}
-        urgencyFilter={urgencyFilter}
-        onUrgencyChange={setUrgencyFilter}
-        statusFilter={statusFilter}
-        onStatusChange={setStatusFilter}
-        typeFilter={typeFilter}
-        onTypeChange={setTypeFilter}
-      />
+      
     </div>
   );
 }
