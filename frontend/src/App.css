@@ -621,3 +621,691 @@ body {
     padding: 0;
   }
 }
+/* ===== Responder Hub Visual Polish ===== */
+
+body {
+  margin: 0;
+  background: #f1f4f6;
+  color: #20272d;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.app {
+  min-height: 100vh;
+  background: #f1f4f6;
+}
+
+.dashboard {
+  gap: 20px;
+}
+
+.map-section,
+.incident-section {
+  background: #ffffff;
+  border: 1px solid #dce2e6;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.section-title {
+  padding: 16px 18px;
+  border-bottom: 1px solid #e5e9ec;
+  background: #ffffff;
+}
+
+.section-title h2 {
+  font-size: 16px;
+  font-weight: 700;
+  color: #20272d;
+}
+
+.section-title span {
+  font-size: 11px;
+  color: #68737d;
+  font-weight: 600;
+}
+
+.incident-list {
+  padding: 14px;
+  background: #f8fafb;
+}
+
+.incident-card {
+  background: #ffffff;
+  border: 1px solid #dce2e6;
+  border-radius: 8px;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease,
+    transform 0.15s ease;
+}
+
+.incident-card:hover {
+  border-color: #aeb8bf;
+  box-shadow: 0 3px 10px rgba(31, 43, 51, 0.08);
+  transform: translateY(-1px);
+}
+
+.updated {
+  color: #7a858d;
+}
+
+
+/* ===== RESQLENS PREMIUM HERO ===== */
+
+.resqlens-hero {
+  padding: 0 4.5%;
+  color: #101b29;
+  background:
+    radial-gradient(ellipse at 80% 35%, #d4e6f6 0%, transparent 45%),
+    linear-gradient(115deg, #f8f9fa, #eaf1f8);
+  position: relative;
+  overflow: hidden;
+}
+
+.resqlens-nav {
+  min-height: 76px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 24px;
+  border-bottom: 1px solid rgba(92, 116, 142, 0.19);
+}
+
+.resqlens-brand {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  text-decoration: none;
+  color: #101b29;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.resqlens-logo {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  color: white;
+  background: #101b29;
+  font-size: 23px;
+  letter-spacing: 0;
+}
+
+.resqlens-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.resqlens-nav-links a {
+  position: relative;
+  padding: 29px 0;
+  color: #445469;
+  font-size: 10px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.resqlens-nav-links a:hover,
+.resqlens-nav-links .nav-active {
+  color: #101b29;
+}
+
+.resqlens-nav-links .nav-active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 20px;
+  height: 2px;
+  background: #101b29;
+}
+
+.resqlens-live {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.resqlens-live > span,
+.scene-live-dot {
+  width: 9px;
+  height: 9px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #2fa66a;
+}
+
+.resqlens-hero-main {
+  min-height: 410px;
+  display: grid;
+  grid-template-columns: 1.04fr 0.96fr;
+  align-items: center;
+  gap: 20px;
+  padding: 38px 0 25px;
+}
+
+.resqlens-hero-copy {
+  position: relative;
+  z-index: 2;
+  padding: 12px 0;
+}
+
+.resqlens-eyebrow {
+  margin-bottom: 22px;
+  color: #526b89;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+  line-height: 1.6;
+}
+
+.resqlens-hero-copy h1 {
+  margin: 0;
+  color: #101820;
+  font-size: clamp(38px, 4.5vw, 70px);
+  font-weight: 850;
+  letter-spacing: -0.055em;
+  line-height: 0.99;
+}
+
+.resqlens-hero-copy h1 span {
+  color: #6385ac;
+}
+
+.resqlens-description {
+  max-width: 580px;
+  margin: 22px 0 0;
+  color: #50637d;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.resqlens-benefits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 0;
+  margin-top: 29px;
+}
+
+.resqlens-benefits > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 18px;
+  border-right: 1px solid #c7d3e0;
+  color: #314963;
+  font-size: 10px;
+  line-height: 1.5;
+  font-weight: 600;
+}
+
+.resqlens-benefits > div:first-child {
+  padding-left: 0;
+}
+
+.resqlens-benefits > div:last-child {
+  border-right: 0;
+}
+
+.resqlens-benefits svg {
+  width: 23px;
+  height: 23px;
+  flex-shrink: 0;
+}
+
+.resqlens-explore {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 28px;
+  color: #304d6d;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+}
+
+.resqlens-explore:hover {
+  color: #111e2d;
+}
+
+/* Stylized emergency incident scene */
+
+.resqlens-scene {
+  position: relative;
+  min-height: 365px;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 8px;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 67% 26%, #f1f7fc 0%, transparent 15%),
+    radial-gradient(ellipse at 65% 48%, #7399b8 0%, transparent 37%),
+    radial-gradient(ellipse at 42% 85%, #4c7994 0%, transparent 45%),
+    linear-gradient(150deg, #b8d2e7 0%, #789dbb 46%, #31536c 100%);
+}
+
+.resqlens-scene::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  opacity: 0.8;
+  background:
+    linear-gradient(145deg, transparent 24%, rgba(255,255,255,.18) 25%, transparent 34%),
+    linear-gradient(25deg, transparent 43%, rgba(16,40,61,.18) 44%, transparent 56%),
+    linear-gradient(165deg, transparent 50%, rgba(233,244,251,.28) 51%, transparent 57%),
+    linear-gradient(40deg, #8eacc2 0%, #d1e2ef 33%, #5c829f 34%, #31536c 76%);
+}
+
+.scene-grid {
+  position: absolute;
+  inset: 0;
+  opacity: 0.15;
+  background-image:
+    linear-gradient(rgba(255,255,255,.35) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.35) 1px, transparent 1px);
+  background-size: 35px 35px;
+}
+
+.scene-heading {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 11px 15px;
+  border: 1px solid rgba(255,255,255,.55);
+  border-radius: 9px;
+  background: rgba(25, 48, 68, 0.48);
+  color: white;
+  font-size: 10px;
+  font-weight: 800;
+  white-space: nowrap;
+  backdrop-filter: blur(10px);
+}
+
+.scene-live-dot {
+  background: #fb535d;
+}
+
+.scene-report {
+  position: absolute;
+  left: 15px;
+  display: flex;
+  gap: 10px;
+  width: 190px;
+  padding: 12px;
+  border: 1px solid rgba(255,255,255,.5);
+  border-radius: 9px;
+  background: rgba(24, 47, 68, 0.58);
+  color: #fff;
+  backdrop-filter: blur(12px);
+}
+
+.report-one {
+  top: 76px;
+}
+
+.report-two {
+  top: 164px;
+}
+
+.report-three {
+  top: 252px;
+}
+
+.report-dot {
+  width: 7px;
+  height: 7px;
+  margin-top: 4px;
+  flex-shrink: 0;
+  border-radius: 50%;
+}
+
+.report-dot.red {
+  background: #ff5b62;
+}
+
+.report-dot.amber {
+  background: #ffc266;
+}
+
+.report-dot.blue {
+  background: #9ed3ff;
+}
+
+.scene-report div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.scene-report strong {
+  font-size: 10px;
+}
+
+.scene-report small {
+  color: #e1edf6;
+  font-size: 9px;
+}
+
+.scene-radar {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 100px;
+  height: 100px;
+  border: 1px solid rgba(255, 106, 113, .65);
+  border-radius: 50%;
+  background: rgba(255, 94, 100, .12);
+  box-shadow: 0 0 0 15px rgba(255, 94, 100, .08);
+}
+
+.scene-radar span {
+  width: 16px;
+  height: 16px;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: #f34d58;
+  box-shadow: 0 0 0 7px rgba(255,255,255,.15);
+}
+
+.radar-one {
+  top: 31%;
+  right: 27%;
+}
+
+.radar-two {
+  bottom: 18%;
+  right: 39%;
+  transform: scale(.72);
+}
+
+.scene-coordinate {
+  position: absolute;
+  right: 13px;
+  bottom: 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 10px 12px;
+  border: 1px solid rgba(255,255,255,.35);
+  border-radius: 6px;
+  background: rgba(22, 44, 63, .62);
+  color: #fff;
+  font-size: 8px;
+  backdrop-filter: blur(8px);
+}
+
+.scene-coordinate strong {
+  font-size: 8px;
+}
+
+/* Metrics row */
+
+.resqlens-metrics {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) 1.2fr;
+  gap: 10px;
+  margin: 0 0 20px;
+}
+
+.resqlens-metric {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 15px 12px;
+  border: 1px solid rgba(213, 223, 234, .9);
+  border-radius: 16px;
+  background: rgba(255,255,255,.92);
+  box-shadow: 0 5px 22px rgba(31, 56, 78, .04);
+}
+
+.metric-symbol {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 50%;
+}
+
+.metric-symbol.red {
+  background: #fde4e6;
+  color: #e64b54;
+}
+
+.metric-symbol.amber {
+  background: #fff0dc;
+  color: #e69a38;
+}
+
+.metric-symbol.blue {
+  background: #e1efff;
+  color: #398bdc;
+}
+
+.metric-symbol.green {
+  background: #def3e8;
+  color: #239b60;
+}
+
+.metric-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.metric-copy strong {
+  color: #111e2d;
+  font-size: 26px;
+  line-height: 1;
+}
+
+.metric-copy > span {
+  color: #465a72;
+  font-size: 9px;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.metric-copy small {
+  color: #6f8092;
+  font-size: 9px;
+  line-height: 1.4;
+}
+
+.metric-red {
+  color: #e64b54;
+}
+
+.resqlens-monitor-card {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-width: 0;
+  padding: 15px;
+  border-radius: 16px;
+  background: linear-gradient(130deg, #142b42, #344e6b);
+  color: #fff;
+}
+
+.resqlens-monitor-card > svg {
+  flex-shrink: 0;
+  color: #79c5ff;
+}
+
+.resqlens-monitor-card div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.resqlens-monitor-card strong {
+  font-size: 23px;
+}
+
+.resqlens-monitor-card span {
+  font-size: 8px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.resqlens-scroll-cue {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 0 22px;
+  color: #526981;
+  font-size: 9px;
+  font-weight: 800;
+  line-height: 1.5;
+}
+
+/* Responsive */
+
+@media (max-width: 1200px) {
+  .resqlens-nav {
+    grid-template-columns: 1fr auto;
+  }
+
+  .resqlens-nav-links {
+    display: none;
+  }
+
+  .resqlens-hero-main {
+    grid-template-columns: 1fr 0.85fr;
+  }
+
+  .resqlens-benefits > div {
+    padding: 0 10px;
+  }
+
+  .resqlens-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .resqlens-monitor-card {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 800px) {
+  .resqlens-hero {
+    padding: 0 20px;
+  }
+
+  .resqlens-hero-main {
+    grid-template-columns: 1fr;
+    padding-top: 35px;
+  }
+
+  .resqlens-hero-copy h1 {
+    font-size: clamp(39px, 8vw, 60px);
+  }
+
+  .resqlens-scene {
+    min-height: 330px;
+  }
+
+  .resqlens-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .resqlens-hero {
+    padding: 0 14px;
+  }
+
+  .resqlens-nav {
+    min-height: 60px;
+  }
+
+  .resqlens-logo {
+    width: 34px;
+    height: 34px;
+  }
+
+  .resqlens-brand {
+    font-size: 11px;
+  }
+
+  .resqlens-live {
+    font-size: 9px;
+  }
+
+  .resqlens-hero-copy h1 {
+    font-size: 10vw;
+  }
+
+  .resqlens-description {
+    font-size: 13px;
+  }
+
+  .resqlens-benefits {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px 8px;
+  }
+
+  .resqlens-benefits > div {
+    padding: 0;
+    border: 0;
+  }
+
+  .resqlens-scene {
+    min-height: 310px;
+  }
+
+  .scene-report {
+    left: 9px;
+    width: 160px;
+  }
+
+  .radar-one {
+    right: 10%;
+  }
+
+  .resqlens-metrics {
+    gap: 7px;
+  }
+
+  .resqlens-metric {
+    gap: 8px;
+    padding: 10px 8px;
+  }
+
+  .metric-symbol {
+    width: 34px;
+    height: 34px;
+  }
+
+  .metric-copy strong {
+    font-size: 21px;
+  }
+
+  .metric-copy > span,
+  .metric-copy small {
+    font-size: 8px;
+  }
+
+  .resqlens-monitor-card {
+    padding: 12px;
+  }
+}
