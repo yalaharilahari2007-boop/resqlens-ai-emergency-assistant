@@ -466,3 +466,30 @@ body {
   align-items: center;
   gap: 5px;
 }
+.data-source {
+  margin: 12px 32px 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 10px;
+  border-radius: 5px;
+  font-size: 10px;
+  font-weight: bold;
+}
+
+.data-source.demo {
+  background: #f5f7f8;
+  color: #68737d;
+}
+
+.data-source.live {
+  background: #edf8f2;
+  color: #167a4a;
+}
+
+.data-source-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}

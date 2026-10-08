@@ -99,9 +99,11 @@ const mockIncidents = [
 ];
 
 function App() {
-  const [incidents, setIncidents] =
-    useState(mockIncidents);
+ const [incidents, setIncidents] =
+  useState(mockIncidents);
 
+const [dataSource, setDataSource] =
+  useState("DEMO");
   const [searchTerm, setSearchTerm] = useState("");
   const [urgencyFilter, setUrgencyFilter] =
     useState("ALL");
@@ -124,16 +126,18 @@ function App() {
       try {
         const data = await getIncidents();
 
-        if (Array.isArray(data)) {
-          setIncidents(data);
-        }
+      if (Array.isArray(data)) {
+  setIncidents(data);
+  setDataSource("LIVE");
+}
       } catch (error) {
         console.warn(
           "Backend unavailable. Using mock incidents.",
           error
         );
 
-        setIncidents(mockIncidents);
+       setIncidents(mockIncidents);
+setDataSource("DEMO");
       }
     }
 
@@ -172,9 +176,16 @@ function App() {
 
   return (
     <div className="app">
-      <Header />
+    <Header />
 
-      <HourlyPulse />
+<div className={`data-source ${dataSource.toLowerCase()}`}>
+  <span className="data-source-dot"></span>
+  {dataSource === "LIVE"
+    ? "LIVE DATA"
+    : "DEMO DATA"}
+</div>
+
+<HourlyPulse />
 
       <RiskIndicator />
 
