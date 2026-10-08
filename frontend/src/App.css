@@ -440,3 +440,29 @@ body {
     grid-template-columns: 1fr;
   }
 }
+.urgency {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.urgency-high {
+  background: #fff0ee;
+  color: #b3261e;
+}
+
+.urgency-medium {
+  background: #fff7e6;
+  color: #a86400;
+}
+
+.urgency-low {
+  background: #edf8f2;
+  color: #167a4a;
+}
+
+.incident-info strong {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}

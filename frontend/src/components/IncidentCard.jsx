@@ -1,9 +1,28 @@
+import {
+  AlertTriangle,
+  CircleCheck,
+  Clock3,
+  Users,
+} from "lucide-react";
+
+function getUrgencyIcon(urgency) {
+  if (urgency === "HIGH") {
+    return <AlertTriangle size={16} />;
+  }
+
+  if (urgency === "MEDIUM") {
+    return <Clock3 size={16} />;
+  }
+
+  return <CircleCheck size={16} />;
+}
+
 function IncidentCard({ incident, onSelect }) {
   return (
-   <div
-  className="incident-card"
-  onClick={() => onSelect(incident)}
->
+    <div
+      className="incident-card"
+      onClick={() => onSelect(incident)}
+    >
       <div className="card-top">
         <div>
           <span className="incident-id">
@@ -13,14 +32,20 @@ function IncidentCard({ incident, onSelect }) {
           <h3>{incident.type}</h3>
         </div>
 
-        <span className="urgency">
+        <span
+          className={`urgency urgency-${incident.urgency.toLowerCase()}`}
+        >
+          {getUrgencyIcon(incident.urgency)}
           {incident.urgency}
         </span>
       </div>
 
       <div className="incident-info">
         <div>
-          <strong>{incident.peopleAffected}</strong>
+          <strong>
+            <Users size={14} />
+            {incident.peopleAffected}
+          </strong>
           <span>People affected</span>
         </div>
 
