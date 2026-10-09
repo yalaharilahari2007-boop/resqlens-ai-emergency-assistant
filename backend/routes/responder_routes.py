@@ -2,8 +2,12 @@ from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 
 from backend.database import get_db
-from backend.models.incident import Incident
 from backend.schemas.incident import IncidentResponse
+from backend.services.incident_service import (
+    get_active_incidents,
+    get_all_incidents,
+    get_recent_incidents,
+)
 
 
 router = APIRouter(
@@ -23,46 +27,35 @@ def get_responder_incidents(
     Return all incidents for the responder dashboard.
     """
 
-    return (
-        db.query(Incident)
-        .order_by(Incident.updated_at.desc())
-        .all()
-    )
+    return get_all_incidents(db=db)
 
 
 @router.get(
     "/active",
     response_model=list[IncidentResponse],
 )
-def get_active_incidents(
+def get_active_incidents_route(
     db: Session = Depends(get_db),
 ):
     """
     Return currently active incidents.
     """
 
-    return (
-        db.query(Incident)
-        .filter(Incident.status == "ACTIVE")
-        .order_by(Incident.updated_at.desc())
-        .all()
-    )
+    return get_active_incidents(db=db)
 
 
 @router.get(
     "/recent",
     response_model=list[IncidentResponse],
 )
-def get_recent_incidents(
+def get_recent_incidents_route(
     db: Session = Depends(get_db),
 ):
     """
     Return recent incidents for the responder dashboard.
     """
 
-    return (
-        db.query(Incident)
-        .order_by(Incident.created_at.desc())
-        .limit(20)
-        .all()
+    return get_recent_incidents(
+        db=db,
+        limit=20,
     )

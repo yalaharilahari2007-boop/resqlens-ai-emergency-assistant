@@ -11,7 +11,6 @@ from backend.schemas.incident_event import (
     IncidentEventResponse,
 )
 
-
 __all__ = [
     "SignalCreate",
     "SignalResponse",
