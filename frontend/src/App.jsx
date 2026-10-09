@@ -199,7 +199,7 @@ setDataSource("DEMO");
   onTypeChange={setTypeFilter}
 />
 
-      <main className="dashboard">
+     <main className="dashboard" id="incident-workspace">
         <section className="map-section">
           <div className="section-title">
             <h2>Incident Map</h2>
