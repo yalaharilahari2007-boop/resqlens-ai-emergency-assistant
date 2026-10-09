@@ -2,6 +2,7 @@ from sqlalchemy.orm import Session
 
 from backend.models.signal import Signal
 from backend.schemas.signal import SignalCreate
+from backend.src.intelligence.intelligence_pipeline import process_signal_db
 
 
 def create_signal(
@@ -9,7 +10,7 @@ def create_signal(
     signal_data: SignalCreate,
 ) -> Signal:
     """
-    Create and store a new signal.
+    Create and store a new raw signal.
     """
 
     signal = Signal(
