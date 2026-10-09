@@ -1,8 +1,6 @@
 import re
 
 
-# Common words that indicate the text following them is likely
-# to contain a location or landmark.
 LOCATION_PATTERNS = [
     r"\bnear\s+(.{2,80})",
     r"\bat\s+(.{2,80})",
@@ -16,14 +14,27 @@ LOCATION_PATTERNS = [
 ]
 
 
-def clean_location(location: str) -> str:
-    """
-    Clean a location candidate extracted from noisy text.
-    """
+INVALID_LOCATIONS = {
+    "an accident",
+    "a accident",
+    "the accident",
+    "an emergency",
+    "a emergency",
+    "the emergency",
+    "a fire",
+    "the fire",
+    "an fire",
+    "a flood",
+    "the flood",
+    "a hospital",
+    "the hospital",
+    "an hospital",
+}
 
+
+def clean_location(location: str) -> str:
     location = location.strip()
 
-    # Stop when another sentence begins.
     location = re.split(
         r"[.!?,;:]\s+|\b(?:and|but|please|help)\b",
         location,
@@ -31,7 +42,6 @@ def clean_location(location: str) -> str:
         flags=re.IGNORECASE,
     )[0]
 
-    # Remove excessive whitespace.
     location = re.sub(r"\s+", " ", location)
 
     return location.strip(" -")
@@ -39,10 +49,11 @@ def clean_location(location: str) -> str:
 
 def extract_location(text: str) -> str | None:
     """
-    Generic location extraction.
+    Extract location information without using
+    a fixed list of cities or landmarks.
 
-    Does not depend on a fixed city, landmark, road,
-    hospital, station, or building list.
+    The function avoids obvious non-location phrases
+    such as 'an accident' or 'a fire'.
     """
 
     if not text:
@@ -51,19 +62,26 @@ def extract_location(text: str) -> str | None:
     candidates = []
 
     for pattern in LOCATION_PATTERNS:
-        matches = re.findall(pattern, text, flags=re.IGNORECASE)
+        matches = re.findall(
+            pattern,
+            text,
+            flags=re.IGNORECASE,
+        )
 
         for match in matches:
             cleaned = clean_location(match)
 
-            if len(cleaned) >= 2:
-                candidates.append(cleaned)
+            if len(cleaned) < 2:
+                continue
+
+            if cleaned.lower() in INVALID_LOCATIONS:
+                continue
+
+            candidates.append(cleaned)
 
     if not candidates:
         return None
 
-    # Remove duplicates while preserving order.
     unique_candidates = list(dict.fromkeys(candidates))
 
-    # Prefer the first useful location candidate.
     return unique_candidates[0]
