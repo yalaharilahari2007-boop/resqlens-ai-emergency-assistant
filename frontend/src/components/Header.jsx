@@ -1,10 +1,10 @@
 
+
 import {
   Activity,
   ArrowDown,
   BrainCircuit,
   Radio,
-  ShieldCheck,
   Users,
   AlertTriangle,
   ChartNoAxesColumnIncreasing,
@@ -109,7 +109,7 @@ function Header() {
         </div>
 
         <div className="resqlens-scene">
-          <div className="scene-grid" />
+          <div className="scene-grid" aria-hidden="true" />
 
           <div className="scene-heading">
             <span className="scene-live-dot" />
@@ -120,8 +120,8 @@ function Header() {
             <span className="report-dot red" />
             <div>
               <strong>Flood risk detected</strong>
-              <small>Riverside area</small>
-              <small>Recently reported</small>
+              <small>Riverside, AP</small>
+              <small>2 min ago</small>
             </div>
           </div>
 
@@ -129,8 +129,8 @@ function Header() {
             <span className="report-dot amber" />
             <div>
               <strong>Fire reported</strong>
-              <small>Industrial area</small>
-              <small>Needs assessment</small>
+              <small>Industrial Area</small>
+              <small>6 min ago</small>
             </div>
           </div>
 
@@ -138,21 +138,33 @@ function Header() {
             <span className="report-dot blue" />
             <div>
               <strong>Medical emergency</strong>
-              <small>City center</small>
-              <small>Response requested</small>
+              <small>City Center</small>
+              <small>10 min ago</small>
             </div>
           </div>
 
-          <div className="scene-radar radar-one">
+          <div className="scene-radar radar-one" aria-hidden="true">
             <span />
           </div>
-          <div className="scene-radar radar-two">
+          <div className="scene-radar radar-two" aria-hidden="true">
             <span />
           </div>
 
-          <div className="scene-coordinate">
-            <span>INCIDENT SIGNAL NETWORK</span>
-            <strong>MONITOR · CONNECT · RESPOND</strong>
+          <div className="scene-thumbnails">
+            <div className="scene-thumb flood-thumb">
+              <strong>Flood</strong>
+              <small>Riverside, AP</small>
+            </div>
+
+            <div className="scene-thumb fire-thumb">
+              <strong>Fire</strong>
+              <small>Industrial Area</small>
+            </div>
+
+            <div className="scene-thumb medical-thumb">
+              <strong>Medical</strong>
+              <small>City Center</small>
+            </div>
           </div>
         </div>
       </section>

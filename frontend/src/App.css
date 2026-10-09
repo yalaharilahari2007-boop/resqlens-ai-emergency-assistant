@@ -879,32 +879,26 @@ body {
 
 /* Stylized emergency incident scene */
 
+
+
 .resqlens-scene {
   position: relative;
+  min-width: 0;
   min-height: 365px;
   height: 100%;
   overflow: hidden;
-  border-radius: 8px;
   isolation: isolate;
-  background:
-    radial-gradient(ellipse at 67% 26%, #f1f7fc 0%, transparent 15%),
-    radial-gradient(ellipse at 65% 48%, #7399b8 0%, transparent 37%),
-    radial-gradient(ellipse at 42% 85%, #4c7994 0%, transparent 45%),
-    linear-gradient(150deg, #b8d2e7 0%, #789dbb 46%, #31536c 100%);
+  border-radius: 10px;
+
+  background-color: #66849e;
+  background-image: url("/resqlens-hero.png");
+  background-position: center center;
+  background-size: cover;
+  background-repeat: no-repeat;
 }
 
-.resqlens-scene::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  opacity: 0.8;
-  background:
-    linear-gradient(145deg, transparent 24%, rgba(255,255,255,.18) 25%, transparent 34%),
-    linear-gradient(25deg, transparent 43%, rgba(16,40,61,.18) 44%, transparent 56%),
-    linear-gradient(165deg, transparent 50%, rgba(233,244,251,.28) 51%, transparent 57%),
-    linear-gradient(40deg, #8eacc2 0%, #d1e2ef 33%, #5c829f 34%, #31536c 76%);
-}
+
+
 
 .scene-grid {
   position: absolute;
@@ -1307,5 +1301,253 @@ body {
 
   .resqlens-monitor-card {
     padding: 12px;
+  }
+}
+
+/* ===== ResQLens hero scene layout fixes ===== */
+
+.resqlens-scene {
+  position: relative;
+  min-width: 0;
+  min-height: 365px;
+  height: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 12px;
+  background-color: #66849e;
+  background-image: url("/resqlens-hero.png");
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+/* Keep scene decorations behind the incident panels */
+.scene-grid {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0.12;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.25) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.25) 1px, transparent 1px);
+  background-size: 35px 35px;
+}
+
+/* Keep the live heading above the background */
+.scene-heading {
+  z-index: 4;
+}
+
+/* Give incident cards a consistent size and prevent text overflow */
+.scene-report {
+  z-index: 3;
+  left: 12px;
+  width: min(190px, 43%);
+  min-height: 76px;
+  padding: 12px;
+  gap: 8px;
+  overflow: hidden;
+  box-shadow: 0 5px 18px rgba(12, 29, 45, 0.12);
+}
+
+.report-one {
+  top: 70px;
+}
+
+.report-two {
+  top: 158px;
+}
+
+.report-three {
+  top: 246px;
+}
+
+.scene-report strong {
+  font-size: 10px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.scene-report small {
+  font-size: 9px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* Keep radar markers visible without blocking interactions */
+.scene-radar {
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Right-side incident preview stack */
+.scene-thumbnails {
+  position: absolute;
+  z-index: 3;
+  top: 68px;
+  right: 10px;
+  bottom: 12px;
+  width: 105px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.scene-thumbnails > * {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 0;
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 9px;
+  background: rgba(22, 44, 63, 0.76);
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(12, 29, 45, 0.12);
+  backdrop-filter: blur(8px);
+}
+
+.scene-thumbnails img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.scene-thumbnails strong,
+.scene-thumbnails span,
+.scene-thumbnails small {
+  overflow-wrap: anywhere;
+}
+
+/* Keep the hero scene usable on narrower screens */
+@media (max-width: 800px) {
+  .scene-thumbnails {
+    width: 88px;
+    right: 8px;
+  }
+
+  .scene-report {
+    width: min(175px, 48%);
+    left: 8px;
+  }
+
+  .report-one {
+    top: 65px;
+  }
+
+  .report-two {
+    top: 151px;
+  }
+
+  .report-three {
+    top: 237px;
+  }
+}
+
+@media (max-width: 480px) {
+  .scene-thumbnails {
+    width: 72px;
+  }
+
+  .scene-report {
+    width: 46%;
+    padding: 9px;
+  }
+
+  .scene-report strong {
+    font-size: 9px;
+  }
+
+  .scene-report small {
+    font-size: 8px;
+  }
+}
+
+/* ===== Fix hero incident preview text ===== */
+
+.scene-thumbnails {
+  width: 92px;
+  gap: 8px;
+}
+
+.scene-thumbnails > * {
+  box-sizing: border-box;
+  min-width: 0;
+  padding: 9px;
+  text-align: left;
+  font-size: 10px;
+  line-height: 1.35;
+}
+
+.scene-thumbnails strong {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 10px;
+  line-height: 1.35;
+}
+
+.scene-thumbnails span,
+.scene-thumbnails small,
+.scene-thumbnails p {
+  display: block;
+  margin: 0;
+  font-size: 9px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.scene-thumbnails img {
+  display: block;
+  max-width: 100%;
+  object-fit: cover;
+}
+
+.scene-report {
+  width: 185px;
+  min-height: 76px;
+}
+
+@media (max-width: 480px) {
+  .scene-thumbnails {
+    width: 68px;
+  }
+
+  .scene-thumbnails > * {
+    padding: 6px;
+  }
+}
+
+/* Final hero scene cleanup */
+.scene-thumbnails {
+  right: 10px;
+  width: 104px;
+}
+
+.scene-thumbnails .scene-thumb {
+  flex: 1 1 0;
+  min-height: 0;
+}
+
+/* Keep thumbnail content inside its card */
+.scene-thumbnails .scene-thumb strong,
+.scene-thumbnails .scene-thumb small {
+  position: relative;
+  z-index: 1;
+  max-width: 100%;
+}
+
+/* Prevent scene decorations from creating accidental scrollbars */
+.resqlens-scene {
+  overflow: hidden;
+}
+
+@media (max-width: 800px) {
+  .scene-thumbnails {
+    width: 82px;
+    right: 8px;
   }
 }
