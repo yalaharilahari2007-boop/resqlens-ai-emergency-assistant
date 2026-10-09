@@ -5,6 +5,7 @@ from backend.models.incident_event import IncidentEvent
 from backend.schemas.incident_event import IncidentEventCreate
 
 
+
 def create_incident_event(
     db: Session,
     event_data: IncidentEventCreate,
@@ -44,14 +45,11 @@ def get_incident_events(
     db: Session,
     incident_id: int,
 ) -> list[IncidentEvent]:
-    """
-    Return all events belonging to an incident.
-    """
 
     return (
         db.query(IncidentEvent)
         .filter(IncidentEvent.incident_id == incident_id)
-        .order_by(IncidentEvent.event_time.desc())
+        .order_by(IncidentEvent.event_time.asc())
         .all()
     )
 
@@ -60,9 +58,6 @@ def get_incident_event_by_id(
     db: Session,
     event_id: int,
 ) -> IncidentEvent | None:
-    """
-    Return a single incident event by ID.
-    """
 
     return (
         db.query(IncidentEvent)
