@@ -1,51 +1,15 @@
-
-<<<<<<< HEAD
 from datetime import datetime
-from pydantic import BaseModel, ConfigDict
-=======
 from pydantic import BaseModel, ConfigDict, Field
->>>>>>> origin/member1-backend
 
 
 class SignalCreate(BaseModel):
-    source: str = Field(
-        min_length=1,
-        max_length=50,
-    )
-
-    signal_type: str = Field(
-        min_length=1,
-        max_length=50,
-    )
-
-    content: str = Field(
-        min_length=1,
-    )
-
+    source: str = Field(min_length=1, max_length=50)
+    signal_type: str = Field(min_length=1, max_length=50)
+    content: str = Field(min_length=1)
     timestamp: datetime
-<<<<<<< HEAD
-    location_text: str | None = None
-    latitude: float | None = None
-    longitude: float | None = None
-=======
-
-    location_text: str | None = Field(
-        default=None,
-        max_length=255,
-    )
-
-    latitude: float | None = Field(
-        default=None,
-        ge=-90,
-        le=90,
-    )
-
-    longitude: float | None = Field(
-        default=None,
-        ge=-180,
-        le=180,
-    )
->>>>>>> origin/member1-backend
+    location_text: str | None = Field(default=None, max_length=255)
+    latitude: float | None = Field(default=None, ge=-90, le=90)
+    longitude: float | None = Field(default=None, ge=-180, le=180)
 
 
 class SignalResponse(BaseModel):

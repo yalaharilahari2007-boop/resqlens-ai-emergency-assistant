@@ -5,6 +5,7 @@ from backend.models.incident_event import IncidentEvent
 from backend.schemas.incident_event import IncidentEventCreate
 
 
+
 def create_incident_event(
     db: Session,
     event_data: IncidentEventCreate,
@@ -14,6 +15,7 @@ def create_incident_event(
 
     The incident must exist before an event can be created.
     """
+
     incident = (
         db.query(Incident)
         .filter(Incident.id == event_data.incident_id)

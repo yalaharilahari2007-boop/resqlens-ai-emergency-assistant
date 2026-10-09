@@ -229,8 +229,6 @@ setDataSource("DEMO");
           onClose={() => setSelectedIncident(null)}
         />
       )}
-
-      
     </div>
   );
 }

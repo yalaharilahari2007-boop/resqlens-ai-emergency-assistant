@@ -1,60 +1,54 @@
-from sqlalchemy.orm import Session
 
-from backend.models.signal import Signal
-from backend.schemas.signal import SignalCreate
-from backend.src.intelligence.intelligence_pipeline import process_signal_db
+from datetime import datetime
+
+from pydantic import BaseModel, ConfigDict, Field
 
 
-def create_signal(
-    db: Session,
-    signal_data: SignalCreate,
-) -> Signal:
-    """
-    Create and store a new raw signal.
-    """
-
-    signal = Signal(
-        source=signal_data.source,
-        signal_type=signal_data.signal_type,
-        content=signal_data.content,
-        timestamp=signal_data.timestamp,
-        location_text=signal_data.location_text,
-        latitude=signal_data.latitude,
-        longitude=signal_data.longitude,
-        status="RECEIVED",
+class SignalCreate(BaseModel):
+    source: str = Field(
+        min_length=1,
+        max_length=50,
     )
 
-    db.add(signal)
-    db.commit()
-    db.refresh(signal)
+    signal_type: str = Field(
+        min_length=1,
+        max_length=50,
+    )
 
-    return signal
+    content: str = Field(
+        min_length=1,
+    )
 
+    timestamp: datetime
 
-def get_all_signals(
-    db: Session,
-) -> list[Signal]:
-    """
-    Return all signals ordered by newest first.
-    """
+    location_text: str | None = Field(
+        default=None,
+        max_length=255,
+    )
 
-    return (
-        db.query(Signal)
-        .order_by(Signal.timestamp.desc())
-        .all()
+    latitude: float | None = Field(
+        default=None,
+        ge=-90,
+        le=90,
+    )
+
+    longitude: float | None = Field(
+        default=None,
+        ge=-180,
+        le=180,
     )
 
 
-def get_signal_by_id(
-    db: Session,
-    signal_id: int,
-) -> Signal | None:
-    """
-    Return a signal by its ID.
-    """
+class SignalResponse(BaseModel):
+    id: int
+    source: str
+    signal_type: str
+    content: str
+    timestamp: datetime
+    location_text: str | None = None
+    latitude: float | None = None
+    longitude: float | None = None
+    status: str
+    created_at: datetime
 
-    return (
-        db.query(Signal)
-        .filter(Signal.id == signal_id)
-        .first()
-    )
+    model_config = ConfigDict(from_attributes=True)
