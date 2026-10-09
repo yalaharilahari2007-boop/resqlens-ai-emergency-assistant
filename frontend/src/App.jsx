@@ -1,5 +1,5 @@
-import { useEffect, useState } from "react";
 
+import { useEffect, useState } from "react";
 import "./App.css";
 
 import Header from "./components/Header";
@@ -9,213 +9,201 @@ import FilterBar from "./components/FilterBar";
 import IncidentDetails from "./components/IncidentDetails";
 import HourlyPulse from "./components/HourlyPulse";
 import RiskIndicator from "./components/RiskIndicator";
-import { getIncidents } from "./services/api";
+import { getIncidents, getSignals } from "./services/api";
 
-const mockIncidents = [
-  {
-    id: "INC-001",
-    latitude: 12.9716,
-    longitude: 77.5946,
-    type: "Flood",
-    urgency: "HIGH",
-    severity: "HIGH",
-    location: "Bengaluru",
-    peopleAffected: 10,
-    vulnerability: "High-risk residents",
-    resourceNeeded: "Rescue",
-    status: "Rescue in Progress",
-    confidence: 92,
-    evidence:
-      "Multiple emergency reports from nearby locations",
-    mergeReason:
-      "Signals were geographically close and described the same flooding event.",
-    timeline: [
-      {
-        time: "09:12",
-        title: "Incident detected",
-        description: "3 people initially reported affected.",
-      },
-      {
-        time: "09:27",
-        title: "People affected increased",
-        description: "3 → 8 people affected.",
-      },
-      {
-        time: "09:41",
-        title: "Severity increased",
-        description: "MEDIUM → HIGH.",
-      },
-      {
-        time: "10:05",
-        title: "People affected increased",
-        description: "8 → 15 people affected.",
-      },
-      {
-        time: "10:22",
-        title: "Rescue started",
-        description: "Rescue resources were dispatched.",
-      },
-    ],
-    updated: "2 min ago",
-  },
-  {
-    id: "INC-002",
-    latitude: 12.9784,
-    longitude: 77.606,
-    type: "Fire",
-    urgency: "HIGH",
-    severity: "HIGH",
-    location: "Bengaluru",
-    peopleAffected: 18,
-    vulnerability: "Residents inside affected building",
-    resourceNeeded: "Fire Rescue",
-    status: "Active",
-    confidence: 88,
-    evidence:
-      "Emergency call reporting smoke and trapped residents",
-    mergeReason:
-      "Multiple reports referenced the same building and fire.",
-    updated: "5 min ago",
-  },
-  {
-    id: "INC-003",
-    latitude: 12.965,
-    longitude: 77.58,
-    type: "Medical Emergency",
-    urgency: "MEDIUM",
-    severity: "MEDIUM",
-    location: "Bengaluru",
-    peopleAffected: 4,
-    vulnerability: "Patients requiring urgent care",
-    resourceNeeded: "Ambulance",
-    status: "Active",
-    confidence: 84,
-    evidence:
-      "Medical assistance requests from the same area",
-    mergeReason:
-      "Reports were close in location and time.",
-    updated: "8 min ago",
-  },
-];
+function normalizeIncident(item) {
+  return {
+    ...item,
+    id: String(item.id),
+    type: item.type || item.incident_type || item.category || "Emergency",
+    urgency: String(item.urgency || item.severity || "MEDIUM").toUpperCase(),
+    severity: String(item.severity || item.urgency || "MEDIUM").toUpperCase(),
+    location:
+      item.location ||
+      item.location_text ||
+      item.address ||
+      "Location unavailable",
+    latitude: item.latitude ?? null,
+    longitude: item.longitude ?? null,
+    peopleAffected: item.peopleAffected ?? item.people_affected ?? item.people_count ?? 0,
+    resourceNeeded: item.resourceNeeded || item.resource_needed || item.resource_required || "Not specified",
+    status: item.status || "Active",
+    updated: item.updated_at || item.updated || item.created_at || "Recently",
+    vulnerability: item.vulnerability || "Not specified",
+    confidence: item.confidence ?? null,
+    evidence: item.evidence || item.description || item.title || "",
+    mergeReason: item.mergeReason || item.merge_reason || "",
+    timeline: item.timeline || [],
+  };
+}
 
 function App() {
- const [incidents, setIncidents] =
-  useState(mockIncidents);
+  const [incidents, setIncidents] = useState([]);
+  const [signals, setSignals] = useState([]);
+  const [dataSource, setDataSource] = useState("LOADING");
+  const [errorMessage, setErrorMessage] = useState("");
+  const [lastUpdated, setLastUpdated] = useState(null);
 
-const [dataSource, setDataSource] =
-  useState("DEMO");
   const [searchTerm, setSearchTerm] = useState("");
-  const [urgencyFilter, setUrgencyFilter] =
-    useState("ALL");
-  const [statusFilter, setStatusFilter] =
-    useState("ALL");
-  const [typeFilter, setTypeFilter] =
-    useState("ALL");
-  const [selectedIncident, setSelectedIncident] =
-    useState(null);
+  const [urgencyFilter, setUrgencyFilter] = useState("ALL");
+  const [statusFilter, setStatusFilter] = useState("ALL");
+  const [typeFilter, setTypeFilter] = useState("ALL");
+  const [selectedIncident, setSelectedIncident] = useState(null);
 
   useEffect(() => {
-    const useBackend =
-      import.meta.env.VITE_USE_BACKEND === "true";
+    let active = true;
 
-    if (!useBackend) {
-      return;
-    }
-
-    async function loadIncidents() {
+    async function loadData() {
       try {
-        const data = await getIncidents();
+        const [incidentData, signalData] = await Promise.all([
+          getIncidents(),
+          getSignals(),
+        ]);
 
-      if (Array.isArray(data)) {
-  setIncidents(data);
-  setDataSource("LIVE");
-}
-      } catch (error) {
-        console.warn(
-          "Backend unavailable. Using mock incidents.",
-          error
+        if (!active) return;
+
+        setIncidents(
+          Array.isArray(incidentData)
+            ? incidentData.map(normalizeIncident)
+            : []
         );
+        setSignals(Array.isArray(signalData) ? signalData : []);
+        setDataSource("LIVE");
+        setErrorMessage("");
+        setLastUpdated(new Date());
+      } catch (error) {
+        if (!active) return;
 
-       setIncidents(mockIncidents);
-setDataSource("DEMO");
+        setDataSource("ERROR");
+        setErrorMessage(
+          "Could not load database data. Check that the backend is running."
+        );
+        console.error("Failed to load live data:", error);
       }
     }
 
-    loadIncidents();
+    loadData();
+    const refreshId = setInterval(loadData, 5000);
+
+    return () => {
+      active = false;
+      clearInterval(refreshId);
+    };
   }, []);
 
   const filteredIncidents = incidents.filter((incident) => {
     const search = searchTerm.toLowerCase();
 
-    const matchesSearch =
-      incident.id.toLowerCase().includes(search) ||
-      incident.type.toLowerCase().includes(search) ||
-      incident.urgency.toLowerCase().includes(search) ||
-      incident.status.toLowerCase().includes(search) ||
-      incident.resourceNeeded.toLowerCase().includes(search);
-
-    const matchesUrgency =
-      urgencyFilter === "ALL" ||
-      incident.urgency === urgencyFilter;
-
-    const matchesStatus =
-      statusFilter === "ALL" ||
-      incident.status === statusFilter;
-
-    const matchesType =
-      typeFilter === "ALL" ||
-      incident.type === typeFilter;
+    const searchableText = [
+      incident.id,
+      incident.type,
+      incident.urgency,
+      incident.status,
+      incident.location,
+      incident.resourceNeeded,
+    ]
+      .join(" ")
+      .toLowerCase();
 
     return (
-      matchesSearch &&
-      matchesUrgency &&
-      matchesStatus &&
-      matchesType
+      searchableText.includes(search) &&
+      (urgencyFilter === "ALL" || incident.urgency === urgencyFilter) &&
+      (statusFilter === "ALL" || incident.status === statusFilter) &&
+      (typeFilter === "ALL" || incident.type === typeFilter)
     );
   });
 
+  const activeIncidents = incidents.filter(
+    (incident) =>
+      !["RESOLVED", "CLOSED"].includes(
+        String(incident.status).toUpperCase()
+      )
+  );
+
+  const escalatedIncidents = incidents.filter((incident) =>
+    ["HIGH", "CRITICAL", "SEVERE"].includes(incident.urgency)
+  );
+
+  const peopleAffected = incidents.reduce(
+    (total, incident) => total + (Number(incident.peopleAffected) || 0),
+    0
+  );
+
   return (
     <div className="app">
-    <Header />
+      <Header />
 
-<div className={`data-source ${dataSource.toLowerCase()}`}>
-  <span className="data-source-dot"></span>
-  {dataSource === "LIVE"
-    ? "LIVE DATA"
-    : "DEMO DATA"}
-</div>
+      <div className={`data-source ${dataSource.toLowerCase()}`}>
+        <span className="data-source-dot" />
+        {dataSource === "LIVE"
+          ? "LIVE DATABASE DATA"
+          : dataSource === "LOADING"
+            ? "CONNECTING TO DATABASE..."
+            : "DATABASE CONNECTION ERROR"}
+      </div>
 
-<HourlyPulse />
+      {errorMessage && (
+        <p role="alert" className="data-error">
+          {errorMessage}
+        </p>
+      )}
 
+      <section className="live-summary" aria-label="Live database summary">
+        <article>
+          <span>Total signals</span>
+          <strong>{signals.length}</strong>
+        </article>
+        <article>
+          <span>Total incidents</span>
+          <strong>{incidents.length}</strong>
+        </article>
+        <article>
+          <span>Active incidents</span>
+          <strong>{activeIncidents.length}</strong>
+        </article>
+        <article>
+          <span>High urgency</span>
+          <strong>{escalatedIncidents.length}</strong>
+        </article>
+        <article>
+          <span>People affected</span>
+          <strong>{peopleAffected}</strong>
+        </article>
+      </section>
+
+      <p className="last-updated">
+        {lastUpdated
+          ? `Database refreshed at ${lastUpdated.toLocaleTimeString()} · Auto-refresh every 5 seconds`
+          : "Waiting for database response"}
+      </p>
+
+      <HourlyPulse />
       <RiskIndicator />
-      <FilterBar
-  searchTerm={searchTerm}
-  onSearch={setSearchTerm}
-  urgencyFilter={urgencyFilter}
-  onUrgencyChange={setUrgencyFilter}
-  statusFilter={statusFilter}
-  onStatusChange={setStatusFilter}
-  typeFilter={typeFilter}
-  onTypeChange={setTypeFilter}
-/>
 
-     <main className="dashboard" id="incident-workspace">
+      <FilterBar
+        searchTerm={searchTerm}
+        onSearch={setSearchTerm}
+        urgencyFilter={urgencyFilter}
+        onUrgencyChange={setUrgencyFilter}
+        statusFilter={statusFilter}
+        onStatusChange={setStatusFilter}
+        typeFilter={typeFilter}
+        onTypeChange={setTypeFilter}
+      />
+
+      <main className="dashboard" id="incident-workspace">
         <section className="map-section">
           <div className="section-title">
             <h2>Incident Map</h2>
           </div>
-
-          <IncidentMap incidents={incidents} />
+          <IncidentMap incidents={filteredIncidents} />
         </section>
 
         <section className="incident-section">
           <div className="section-title">
-            <h2>Active Incidents</h2>
-            <span>
-              {filteredIncidents.length} Active
-            </span>
+            <h2>Incidents from database</h2>
+            <span>{filteredIncidents.length} shown</span>
           </div>
-
           <IncidentList
             incidents={filteredIncidents}
             onSelect={setSelectedIncident}

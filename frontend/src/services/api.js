@@ -1,3 +1,4 @@
+
 import axios from "axios";
 
 const API_BASE_URL =
@@ -12,6 +13,16 @@ const api = axios.create({
 
 export async function getIncidents() {
   const response = await api.get("/incidents");
+  return response.data;
+}
+
+export async function getSignals() {
+  const response = await api.get("/signals");
+  return response.data;
+}
+
+export async function processSignal(signalId) {
+  const response = await api.post(`/signals/${signalId}/process`);
   return response.data;
 }
 
