@@ -45,7 +45,6 @@ def get_incident_events(
     db: Session,
     incident_id: int,
 ) -> list[IncidentEvent]:
-
     return (
         db.query(IncidentEvent)
         .filter(IncidentEvent.incident_id == incident_id)
@@ -58,7 +57,6 @@ def get_incident_event_by_id(
     db: Session,
     event_id: int,
 ) -> IncidentEvent | None:
-
     return (
         db.query(IncidentEvent)
         .filter(IncidentEvent.id == event_id)
