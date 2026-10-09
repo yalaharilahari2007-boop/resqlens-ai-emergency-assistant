@@ -1551,3 +1551,351 @@ body {
     right: 8px;
   }
 }
+/* ===== Live Database Summary ===== */
+
+.live-summary {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+  margin: 16px 32px 0;
+}
+
+.live-summary article {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px;
+  background: #ffffff;
+  border: 1px solid #dfe4e8;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(31, 56, 78, 0.04);
+}
+
+.live-summary article span {
+  color: #68737d;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.live-summary article strong {
+  color: #142b42;
+  font-size: 28px;
+  line-height: 1.2;
+}
+
+.last-updated {
+  margin: 12px 32px 20px;
+  color: #68737d;
+  font-size: 12px;
+}
+
+.data-source.loading {
+  background: #fff7e6;
+  color: #a86400;
+}
+
+.data-source.error {
+  background: #fff0ee;
+  color: #b3261e;
+}
+
+.data-error {
+  margin: 10px 32px;
+  padding: 12px 16px;
+  color: #b3261e;
+  background: #fff0ee;
+  border: 1px solid #f4c7c3;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+@media (max-width: 1000px) {
+  .live-summary {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .live-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-left: 20px;
+    margin-right: 20px;
+    gap: 8px;
+  }
+
+  .live-summary article {
+    padding: 14px;
+  }
+
+  .live-summary article strong {
+    font-size: 24px;
+  }
+
+  .last-updated {
+    margin-left: 20px;
+    margin-right: 20px;
+  }
+
+  .data-source {
+    margin-left: 20px;
+    margin-right: 20px;
+  }
+
+  .data-error {
+    margin-left: 20px;
+    margin-right: 20px;
+  }
+}
+/* ===== RESQLENS DARK THEME ===== */
+
+:root {
+  color-scheme: dark;
+  --rl-bg: #06111f;
+  --rl-panel: #0d1b2d;
+  --rl-panel-light: #11243a;
+  --rl-border: #203a57;
+  --rl-text: #edf6ff;
+  --rl-muted: #a1b5cb;
+  --rl-cyan: #38cfff;
+  --rl-blue: #398bff;
+}
+
+html {
+  background: var(--rl-bg);
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 50% 0%, #102b49 0%, transparent 48%),
+    var(--rl-bg);
+  color: var(--rl-text);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.app {
+  min-height: 100vh;
+  color: var(--rl-text);
+  background: transparent;
+}
+
+/* Header and navigation */
+.header,
+.resqlens-nav {
+  background: rgba(6, 17, 31, 0.96);
+  border-color: var(--rl-border);
+}
+
+.header h1,
+.resqlens-brand,
+.resqlens-nav-links a,
+.resqlens-nav-links a:hover,
+.resqlens-nav-links .nav-active,
+.resqlens-live {
+  color: var(--rl-text);
+}
+
+.header p,
+.resqlens-description,
+.resqlens-scroll-cue {
+  color: var(--rl-muted);
+}
+
+.resqlens-logo {
+  background: #162b44;
+  border: 1px solid #315274;
+}
+
+.resqlens-nav-links .nav-active::after {
+  background: var(--rl-cyan);
+}
+
+/* Hero background and headings */
+.resqlens-hero {
+  color: var(--rl-text);
+  background:
+    radial-gradient(ellipse at 85% 15%, rgba(24, 106, 177, 0.2), transparent 40%),
+    linear-gradient(135deg, #071321, #091a2d 55%, #06111f);
+}
+
+.resqlens-hero-copy h1 {
+  color: #f5faff;
+}
+
+.resqlens-hero-copy h1 span {
+  color: var(--rl-cyan);
+}
+
+.resqlens-eyebrow {
+  color: #66caff;
+}
+
+.resqlens-benefits > div {
+  color: #d0e3f5;
+  border-color: var(--rl-border);
+}
+
+.resqlens-explore,
+.resqlens-explore:hover {
+  color: var(--rl-cyan);
+}
+
+/* Hero incident scene */
+.resqlens-scene {
+  border: 1px solid #285477;
+  border-radius: 14px;
+  box-shadow: 0 12px 38px rgba(0, 0, 0, 0.3);
+  background-color: #10243a;
+}
+
+.scene-heading,
+.scene-report,
+.scene-thumbnails > * {
+  background: rgba(7, 20, 36, 0.9);
+  border-color: #355775;
+  color: #f3f8ff;
+  backdrop-filter: blur(12px);
+}
+
+/* Top metric cards */
+.resqlens-metric,
+.live-summary article,
+.hourly-pulse,
+.risk-indicator,
+.map-section,
+.incident-section,
+.incident-card {
+  background: var(--rl-panel);
+  border: 1px solid var(--rl-border);
+  color: var(--rl-text);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+}
+
+.resqlens-metric {
+  border-radius: 12px;
+}
+
+.metric-copy strong,
+.metric-copy > span,
+.metric-copy small {
+  color: var(--rl-text);
+}
+
+.resqlens-monitor-card {
+  background: linear-gradient(135deg, #102a49, #123a63);
+  border: 1px solid #23649a;
+}
+
+/* Live database summary */
+.data-source.live {
+  background: rgba(0, 214, 154, 0.1);
+  color: #45e8b5;
+}
+
+.data-source.loading {
+  background: rgba(255, 190, 70, 0.1);
+  color: #ffd080;
+}
+
+.data-source.error {
+  background: rgba(255, 80, 95, 0.12);
+  color: #ff929a;
+}
+
+.data-source-dot {
+  background: currentColor;
+}
+
+.live-summary article {
+  min-width: 0;
+  border-radius: 12px;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.live-summary article:hover {
+  border-color: #3478a8;
+  transform: translateY(-2px);
+}
+
+.live-summary article span {
+  color: var(--rl-muted);
+}
+
+.live-summary article strong {
+  color: var(--rl-cyan);
+  font-size: 30px;
+}
+
+.last-updated {
+  color: var(--rl-muted);
+}
+
+.data-error {
+  color: #ffb3b8;
+  background: rgba(255, 80, 95, 0.1);
+  border-color: #783746;
+}
+
+/* Hourly pulse and early warnings */
+.pulse-header h2,
+.risk-header h2,
+.section-title h2 {
+  color: var(--rl-text);
+}
+
+.pulse-header p,
+.pulse-time,
+.pulse-metric span,
+.risk-header p,
+.risk-content p,
+.section-title span,
+.updated,
+.details-location {
+  color: var(--rl-muted);
+}
+
+.pulse-metric,
+.risk-item,
+.incident-info div,
+.details-response .details-section,
+.incident-list {
+  background: var(--rl-panel-light);
+  color: var(--rl-text);
+}
+
+.pulse-metric strong,
+.risk-content strong,
+.incident-info strong {
+  color: #f3f8ff;
+}
+
+.risk-level {
+  background: rgba(255, 75, 95, 0.15);
+  color: #ff8f9b;
+}
+
+/* Dashboard sections */
+.dashboard {
+  gap: 18px;
+}
+
+.map-section,
+.incident-section {
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 14px;
+}
+
+.section-title {
+  background: var(--rl-panel);
+  border-bottom: 1px solid var(--rl-border);
+}
+
+.incident-list {
+  background: #091727;
+}
+
+.incident-card:hover {
+  border-color: #398bff;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.25);
+}
